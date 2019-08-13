@@ -28,7 +28,7 @@ Em geral o exemplo a seguir demonstra o estabelecimento de uma conexão, na qual
 
 5. Por fim, é realizado a publicação do evento SavePhysicalActivity através do chamamento do método *pubSavePhysicalActivity(message)*, o qual terá como parâmetro a mesagem que será trafegada no barramento.
 
->File pub_sub.ts
+>Arquivo pub_sub.ts
 ```TypeScript
 import { RabbitMQClient, IConnectionOptions } from '../../index'
 
@@ -50,7 +50,7 @@ ocariot.pubSavePhysicalActivity({ activity: 'Saving Activity...' }).catch((err) 
 ---
 ### Example Publish and Subscribe Message
 
-> File pub.ts
+> Arquivo pub.ts
 ```TypeScript
 import { RabbitMQClient } from '../../index'
 
@@ -60,7 +60,7 @@ ocariot.pubSavePhysicalActivity({ activity: 'Saving Activity...' }).catch((err) 
     console.log(err)
 })
 ```
-> File sub.ts
+> Arquivo sub.ts
 ```TypeScript
 import { RabbitMQClient } from '../../index'
 
@@ -73,7 +73,7 @@ ocariot.subSavePhysicalActivity((message) => {
 
 ### Example Resource Provider and Request
 
-> File provider.ts
+> Arquivo provider.ts
 ```TypeScript
 import { IConnectionConfigs, RabbitMQClient } from '../../index'
 
@@ -96,7 +96,7 @@ ocariot.provideSleep((query: string) => {
 
 ```
 
-> File requester.ts
+> Arquivo requester.ts
 ```TypeScript
 import { RabbitMQClient } from '../../index'
 
