@@ -7,7 +7,7 @@
 
 - `Promise<void>` - A Promise não retornará nada, caso o subscribe no evento tenha sido realizada com sucesso. Em caso de erro, um exceção será retornada.
 ---
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicação no barramento de eventos não mapeados.
 ```TypeScript
 pub(routingKey: string, body: any): Promise<void>
 ```
