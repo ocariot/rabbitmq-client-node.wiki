@@ -4,10 +4,10 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
 ### Table of Contents
 - [Installation](#installation)
 - [Synopsis](#synopsis)
+   - [Example Publish and Subscribe Message with only connection](#example-publish-and-subscribe-message-with-only-connection)
    - [Example Publish and Subscribe Message](#example-publish-and-subscribe-message)
    - [Example Resource Provider and Request](#example-resource-provider-and-request)
-   - [Example Publish and Subscribe Message with only connection](#example-publish-and-subscribe-message-with-only-connection)
-
+ 
 ### Installation
 
     npm install ocariot-pubsubjs
