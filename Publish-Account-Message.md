@@ -15,17 +15,21 @@
 ```
 Exemplo de utilização:
 
-```
+```TypeScript
+import { RabbitMQClient } from '../../index'
 
-   const message = {
-    "id": "5a62be07de34500146d9c544",
-    "username": "BR9999",
-    "gender": "male",
-    "age": 11,
-    "institution_id": "5a62be07de34500146d9c624"
-   }
+const ocariot: RabbitMQClient = new RabbitMQClient('Account')
 
-   pubUpdateChild(message)
+const message = {
+    'id': '5a62be07de34500146d9c544',
+    'username': 'BR9999',
+    'gender': 'male',
+    'age': 11,
+    'institution_id': '5a62be07de34500146d9c624'
+}
+
+ocariot.pubUpdateChild(message)
+
 ```
 
 ---
