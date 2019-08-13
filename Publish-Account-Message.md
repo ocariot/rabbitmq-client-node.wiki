@@ -37,35 +37,18 @@ Exemplo de utilização:
 Exemplo de utilização:
 
 ```TypeScript
-   const message = {
-    "id": "5a62be07de34500146d9c544",
-    "username": "family01",
-    "children": [
-      {
-        "id": "5a62be07de34500146d9c544",
-        "username": "BR9999",
-        "gender": "male",
-        "age": 11,
-        "institution": {
-          "id": "5a62be07de34500146d9c624",
-          "type": "Institute of Scientific Research",
-          "name": "NUTES/UEPB",
-          "address": "Av. Juvêncio Arruda, S/N - Universitário, Campina Grande - PB, 58429-600",
-          "latitude": -7.2100766,
-          "longitude": -35.9175756
+const message = {
+    'id': '5a62be07de34500146d9c544',
+    'username': 'family01',
+    'children': [
+        {
+            'id': '5a62be07de34500146d9c544',
+            'username': 'BR9999',
+            'institution_id': '5a62be07de34500146d9c624'
         }
-      }
     ],
-    "institution": {
-      "id": "5a62be07de34500146d9c624",
-      "type": "Institute of Scientific Research",
-      "name": "NUTES/UEPB",
-      "address": "Av. Juvêncio Arruda, S/N - Universitário, Campina Grande - PB, 58429-600",
-      "latitude": -7.2100766,
-      "longitude": -35.9175756
-    }
-  }
-
+    'institution_id': '5a62be07de34500146d9c624'
+}
    pubUpdateFamily(family: message): Promise<void>
 ```
 
