@@ -1,5 +1,5 @@
 **Wiki**
-1. Home
+1. [Home](https://github.com/ocariot/rabbitmq-client-node/wiki)
 2. [Connection](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection)
    1. Events
 3. Publish Message
