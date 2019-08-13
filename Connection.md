@@ -1,3 +1,8 @@
+### Table of Contents
+- [Connection Configuration](#connection-configuration)
+- [Events](#events)
+- [Close](#close)
+
 ### Connection Configuration
 
 No construtor são passadas informações referentes a configuração da conexão com o barramento. Os parâmetro *conf: IConnectionConfigs* e *options: IOption* são opcional. Entretanto, ambas interfaces contém propriedades necessárias para o estabelecimento de conxões SSL/TLS. 
