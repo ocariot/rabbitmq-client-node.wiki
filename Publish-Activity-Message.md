@@ -1,5 +1,5 @@
 ### Table of Contents
-- [Publicação do evento PhysicalActivitySaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivitysaveevent-no-barramento)
+- [Publicação do evento PhysicalActivitySaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-physicalactivitysaveevent-no-barramento)
 - [Publicação do evento PhysicalActivityUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivityupdateevent-no-barramento)
 - [Publicação do evento PhysicalActivityDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivitydeleteevent-no-barramento)
 - [Publicação do evento SleepSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepsaveevent-no-barramento)
