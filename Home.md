@@ -6,6 +6,7 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
 - [Synopsis](#synopsis)
    - [Example Publish and Subscribe Message](#example-publish-and-subscribe-message)
    - [Example Resource Provider and Request](#example-resource-provider-and-request)
+   - [Example Publish and Subscribe Message with only connection](#example-publish-and-subscribe-message-with-only-connection)
 
 ### Message Bus Configuration
 
@@ -16,7 +17,7 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
 ### Synopsis
 Exemplos de uso básico da biblioteca:
 
-### Example Publish and Subscribe Message with only connection
+#### Example Publish and Subscribe Message with only connection
 
 Em geral o exemplo a seguir demonstra o estabelecimento de uma conexão, na qual deseja-se publicar e receber os próprios ventos emitidos através do barramento. Para realizar isto é necessário os seguintes passos: 
 
@@ -50,7 +51,7 @@ ocariot.pubSavePhysicalActivity({ activity: 'Saving Activity...' }).catch((err) 
 
 ```
 ---
-### Example Publish and Subscribe Message
+#### Example Publish and Subscribe Message
 
 > Arquivo pub.ts
 ```TypeScript
@@ -73,7 +74,7 @@ ocariot.subSavePhysicalActivity((message) => {
 })
 ```
 
-### Example Resource Provider and Request
+#### Example Resource Provider and Request
 
 > Arquivo provider.ts
 ```TypeScript
