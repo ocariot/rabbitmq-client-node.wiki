@@ -9,7 +9,7 @@
 ---
 ##### Método para publicar dos dados salvos de uma atividade
 ```TypeScript
-    pub(routingKey: string, body: any): Promise<void>
+pub(routingKey: string, body: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
