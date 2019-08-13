@@ -14,6 +14,63 @@ pubSavePhysicalActivity(activity: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "name": "Walk",
+    "start_time": "2018-12-14T12:52:59Z",
+    "end_time": "2018-12-14T13:12:37Z",
+    "duration": 1178000,
+    "calories": 109,
+    "steps": 1407,
+    "levels": [
+        {
+            "name": "sedentary",
+            "duration": 120000
+        },
+        {
+            "name": "lightly",
+            "duration": 60000
+        },
+        {
+            "name": "fairly",
+            "duration": 540000
+        },
+        {
+            "name": "very",
+            "duration": 420000
+        }
+    ],
+    "heart_rate": {
+        "average": 107,
+        "out_of_range_zone": {
+            "min": 30,
+            "max": 91,
+            "duration": 0
+        },
+        "fat_burn_zone": {
+            "min": 91,
+            "max": 127,
+            "duration": 600000
+        },
+        "cardio_zone": {
+            "min": 127,
+            "max": 154,
+            "duration": 0
+        },
+        "peak_zone": {
+            "min": 154,
+            "max": 220,
+            "duration": 0
+        }
+    },
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubSavePhysicalActivity(message)
 ```
 
 ---
@@ -34,6 +91,63 @@ pubDeletePhysicalActivity(activity: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "name": "Walk",
+    "start_time": "2018-12-14T12:52:59Z",
+    "end_time": "2018-12-14T13:12:37Z",
+    "duration": 1178000,
+    "calories": 109,
+    "steps": 1407,
+    "levels": [
+        {
+            "name": "sedentary",
+            "duration": 120000
+        },
+        {
+            "name": "lightly",
+            "duration": 60000
+        },
+        {
+            "name": "fairly",
+            "duration": 540000
+        },
+        {
+            "name": "very",
+            "duration": 420000
+        }
+    ],
+    "heart_rate": {
+        "average": 107,
+        "out_of_range_zone": {
+            "min": 30,
+            "max": 91,
+            "duration": 0
+        },
+        "fat_burn_zone": {
+            "min": 91,
+            "max": 127,
+            "duration": 600000
+        },
+        "cardio_zone": {
+            "min": 127,
+            "max": 154,
+            "duration": 0
+        },
+        "peak_zone": {
+            "min": 154,
+            "max": 220,
+            "duration": 0
+        }
+    },
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubDeletePhysicalActivity(message)
 ```
 
 ---
@@ -44,6 +158,53 @@ pubSaveSleep(sleep: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "3bc1274329fb282470e45004",
+    "start_time": "2018-08-18T01:40:30Z",
+    "end_time": "2018-08-18T09:52:30Z",
+    "duration": 29520000,
+    "pattern": {
+        "data_set": [
+            {
+                "start_time": "2018-08-18T01:40:30.00Z",
+                "name": "restless",
+                "duration": 60000
+            },
+            {
+                "start_time": "2018-08-18T01:41:30.00Z",
+                "name": "asleep",
+                "duration": 360000
+            },
+            {
+                "start_time": "2018-08-18T01:47:30.00Z",
+                "name": "awake",
+                "duration": 240000
+            }
+        ],
+        "summary": {
+            "asleep": {
+                "count": 1,
+                "duration": 360000
+            },
+            "awake": {
+                "count": 1,
+                "duration": 240000
+            },
+            "restless": {
+                "count": 1,
+                "duration": 60000
+            }
+        }
+    },
+    "type": "classic",
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubSaveSleep(message)
 ```
 
 ---
@@ -54,6 +215,53 @@ pubUpdateSleep(sleep: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "3bc1274329fb282470e45004",
+    "start_time": "2018-08-18T01:40:30Z",
+    "end_time": "2018-08-18T09:52:30Z",
+    "duration": 29520000,
+    "pattern": {
+        "data_set": [
+            {
+                "start_time": "2018-08-18T01:40:30.00Z",
+                "name": "restless",
+                "duration": 60000
+            },
+            {
+                "start_time": "2018-08-18T01:41:30.00Z",
+                "name": "asleep",
+                "duration": 360000
+            },
+            {
+                "start_time": "2018-08-18T01:47:30.00Z",
+                "name": "awake",
+                "duration": 240000
+            }
+        ],
+        "summary": {
+            "asleep": {
+                "count": 1,
+                "duration": 360000
+            },
+            "awake": {
+                "count": 1,
+                "duration": 240000
+            },
+            "restless": {
+                "count": 1,
+                "duration": 60000
+            }
+        }
+    },
+    "type": "classic",
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubUpdateSleep(message)
 ```
 
 ---
@@ -64,6 +272,54 @@ pubDeleteSleep(sleep: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "3bc1274329fb282470e45004",
+    "start_time": "2018-08-18T01:40:30Z",
+    "end_time": "2018-08-18T09:52:30Z",
+    "duration": 29520000,
+    "pattern": {
+        "data_set": [
+            {
+                "start_time": "2018-08-18T01:40:30.00Z",
+                "name": "restless",
+                "duration": 60000
+            },
+            {
+                "start_time": "2018-08-18T01:41:30.00Z",
+                "name": "asleep",
+                "duration": 360000
+            },
+            {
+                "start_time": "2018-08-18T01:47:30.00Z",
+                "name": "awake",
+                "duration": 240000
+            }
+        ],
+        "summary": {
+            "asleep": {
+                "count": 1,
+                "duration": 360000
+            },
+            "awake": {
+                "count": 1,
+                "duration": 240000
+            },
+            "restless": {
+                "count": 1,
+                "duration": 60000
+            }
+        }
+    },
+    "type": "classic",
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubDeleteSleep(message)
+
 ```
 ---
 
