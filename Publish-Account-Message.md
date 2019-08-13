@@ -38,16 +38,16 @@ Exemplo de utilização:
 
 ```TypeScript
 const message = {
-    'id': '5a62be07de34500146d9c544',
-    'username': 'family01',
-    'children': [
+    "id": "5a62be07de34500146d9c544",
+    "username": "family01",
+    "children": [
         {
-            'id': '5a62be07de34500146d9c544',
-            'username': 'BR9999',
-            'institution_id': '5a62be07de34500146d9c624'
+            "id": "5a62be07de34500146d9c544",
+            "username": "BR9999",
+            "institution_id": "5a62be07de34500146d9c624"
         }
     ],
-    'institution_id': '5a62be07de34500146d9c624'
+    "institution_id": "5a62be07de34500146d9c624"
 }
    pubUpdateFamily(family: message): Promise<void>
 ```
