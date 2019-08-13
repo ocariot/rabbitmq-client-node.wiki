@@ -9,19 +9,22 @@
 ```TypeScript
     pubUpdateChild(child: any): Promise<void>
 ```
+##### Exemplo de utilização
 
 ```TypeScript
     pubUpdateFamily(family: any): Promise<void>
 ```
+##### Exemplo de utilização
 
 ```TypeScript
     pubUpdateEducator(educator: any): Promise<void>
 ```
+##### Exemplo de utilização
 
 ```TypeScript
     pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
 ```
-
+##### Exemplo de utilização
 ```TypeScript
     pubUpdateApplication(application: any): Promise<void>
 ```
