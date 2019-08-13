@@ -41,6 +41,21 @@ function subCallback(message){
 
 ocariot.subUpdateChild(subCallback)
 ```
+
+> Mensagem recebida
+```
+{
+  event_name: string,
+  timestamp: string,
+  child: {
+    "id": "5a62be07de34500146d9c544",
+    "username": "BR9999",
+    "gender": "male",
+    "age": 11,
+    "institution_id": "5a62be07de34500146d9c624"
+  }
+}
+```
 ---
 ##### Método para inscrever-se no evento FamilyUpdateEvent.
 ```TypeScript
