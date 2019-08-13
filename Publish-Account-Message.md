@@ -211,12 +211,7 @@ Exemplo de utilização:
 
 ```TypeScript
 const message = {
-    "id": "5a62be07de34500146d9c624",
-    "type": "Institute of Scientific Research",
-    "name": "NUTES/UEPB",
-    "address": "Av. Juvêncio Arruda, S/N - Universitário, Campina Grande - PB, 58429-600",
-    "latitude": -7.2100766,
-    "longitude": -35.9175756
+   
   }
 
    pubDeleteUser(user: message): Promise<void>
