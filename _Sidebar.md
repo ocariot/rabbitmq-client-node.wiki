@@ -9,9 +9,9 @@
    2. [Publish Activity Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message)
    3. [Publish General Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Message)
 4. [Subscribe Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Message)
-   1. Subscribe Account Message
-   2. Subscribe Activity Message
-   3. Subscribe General Message
+   1. [Subscribe Account Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Account-Message)
+   2. [Subscribe Activity Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Activity-Message)
+   3. [Subscribe General Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-General-Message)
 5. Resource Provider
    1. Account Microservice Resource Provider
    2. Activity Microservice Resource Provider
