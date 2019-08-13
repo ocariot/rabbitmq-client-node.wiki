@@ -5,9 +5,9 @@
    1. [Close Connection](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection/#close)
    1. [Connection Events](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection/#events)
 3. [Publish Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Message)
-   1. Publish Account Message
-   2. Publish Activity Message
-   3. Publish General Message
+   1. [Publish Account Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account-Message)
+   2. [Publish Activity Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message)
+   3. [Publish General Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Message)
 4. [Subscribe Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Message)
    1. Subscribe Account Message
    2. Subscribe Activity Message
