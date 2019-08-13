@@ -4,8 +4,8 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
 ### Table of Contents
 - [Installation](#installation)
 - [Synopsis](#synopsis)
-- [Example Publish and Subscribe Message](#example-publish-and-subscribe-message)
-- [Example Resource Provider and Request](#example-resource-provider-and-request)
+   - [Example Publish and Subscribe Message](#example-publish-and-subscribe-message)
+   - [Example Resource Provider and Request](#example-resource-provider-and-request)
 
 ### Message Bus Configuration
 
@@ -28,6 +28,7 @@ Em geral o exemplo a seguir demonstra o estabelecimento de uma conexão, na qual
 
 5. Por fim, é realizado a publicação do evento SavePhysicalActivity através do chamamento do método *pubSavePhysicalActivity(message)*, o qual terá como parâmetro a mesagem que será trafegada no barramento.
 
+>File pub_sub.ts
 ```TypeScript
 import { RabbitMQClient, IConnectionOptions } from '../../index'
 
