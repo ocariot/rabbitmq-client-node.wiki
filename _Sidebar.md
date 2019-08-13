@@ -1,6 +1,6 @@
 **Wiki**
 1. Home
-2. Connection
+2. Connection [https://github.com/ocariot/rabbitmq-client-node/wiki/Connection]
    1. Events
 3. Publish Message
    1. Publish Account Message
