@@ -8,16 +8,28 @@
 
 ```TypeScript
     pubUpdateChild(child: any): Promise<void>
+```
 
+```TypeScript
     pubUpdateFamily(family: any): Promise<void>
+```
 
+```TypeScript
     pubUpdateEducator(educator: any): Promise<void>
+```
 
+```TypeScript
     pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
+```
 
+```TypeScript
     pubUpdateApplication(application: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteUser(user: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteInstitution(institution: any): Promise<void>
 ```
