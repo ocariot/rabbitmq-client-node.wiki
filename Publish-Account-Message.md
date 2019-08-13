@@ -16,7 +16,7 @@
 Exemplo de utilização:
 
 ```TypeScript
-import { RabbitMQClient } from '../../index'
+import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
 
 const ocariot: RabbitMQClient = new RabbitMQClient('Account')
 
