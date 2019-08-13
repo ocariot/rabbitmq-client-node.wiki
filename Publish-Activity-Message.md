@@ -8,26 +8,48 @@
 
 ```TypeScript
     pubSavePhysicalActivity(activity: any): Promise<void>
+```
 
+```TypeScript
     pubUpdatePhysicalActivity(activity: any): Promise<void>
+```
 
+```TypeScript
     pubDeletePhysicalActivity(activity: any): Promise<void>
+```
 
+```TypeScript
     pubSaveSleep(sleep: any): Promise<void>
+```
 
+```TypeScript
     pubUpdateSleep(sleep: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteSleep(sleep: any): Promise<void>
+```
     
+```TypeScript
     pubSaveWeight(weight: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteWeight(weight: any): Promise<void>
+```
 
+```TypeScript
     pubSaveBodyFat(bodyfat: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteBodyFat(bodyfat: any): Promise<void>
+```
 
+```TypeScript
     pubSaveEnvironment(environment: any): Promise<void>
+```
 
+```TypeScript
     pubDeleteEnvironment(environment: any): Promise<void>
 ```
