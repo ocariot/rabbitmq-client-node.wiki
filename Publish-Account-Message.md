@@ -1,6 +1,6 @@
 *Parâmetro:*
 
-- *\<resourceName>: any* - Messagem que será encaminhada atráves do barramento;
+- `*\<resourceName>: any*` - Messagem que será encaminhada atráves do barramento;
 
 *Retorno:*
 
