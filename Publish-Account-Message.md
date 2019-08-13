@@ -1,11 +1,11 @@
 ### Table of Contents
-- []()
-- []()
-- []()
-- []()
-- []()
-- []()
-- []()
+- [Publicação do evento ChildUpdateEvent](#método-para-publicar-o-evento-childupdateevent-no-barramento)
+- [Publicação do evento FamilyUpdateEvent](#método-para-publicar-o-evento-familyupdateevent-no-barramento)
+- [Publicação do evento EducatorUpdateEvent](#método-para-publicar-o-evento-educatorupdateevent-no-barramento)
+- [Publicação do evento HealthProfessionalUpdateEvent](#método-para-publicar-o-evento-healthprofessionalupdateevent-no-barramento)
+- [Publicação do evento ApplicationUpdateEvent](#método-para-publicar-o-evento-applicationupdateevent-no-barramento)
+- [Publicação do evento UserDeleteEvent](#método-para-publicar-o-evento-userdeleteevent-no-barramento)
+- [Publicação do evento InstitutionDeleteEvent](#método-para-publicar-o-evento-institutiondeleteevent-no-barramento)
 
 *Parâmetro:*
 
@@ -17,7 +17,7 @@
 
 ---
 
-##### Método para publicar dos dados atualizados de uma criança.
+##### Método para publicar o evento ChildUpdateEvent no barramento.
 
 ```TypeScript
 pubUpdateChild(child: any): Promise<void>
@@ -43,7 +43,7 @@ ocariot.pubUpdateChild(message)
 
 ---
 
-##### Método para publicar os dados atualizados de uma família.
+##### Método para publicar o evento FamilyUpdateEvent no barramento.
 
 ```TypeScript
 pubUpdateFamily(family: any): Promise<void>
@@ -72,7 +72,7 @@ ocariot.pubUpdateFamily(message)
 
 ---
 
-##### Método para publicar os dados atualizados de um educador específico.
+##### Método para publicar o evento EducatorUpdateEvent no barramento.
 
 ```TypeScript
 pubUpdateEducator(educator: any): Promise<void>
@@ -125,7 +125,7 @@ ocariot.pubUpdateEducator(message)
 ```
 ---
 
-##### Método para publicar os dados atualizados de um específico profissional de saúde.
+##### Método para publicar o evento HealthProfessionalUpdateEvent no barramento.
 
 ```TypeScript
 pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
@@ -178,7 +178,7 @@ ocariot.pubUpdateHealthProfessional(message)
 
 ---
 
-##### Método para publicar os dados atualizados de uma aplicação específica.
+##### Método para publicar o evento ApplicationUpdateEvent no barramento.
 
 ```TypeScript
 pubUpdateApplication(application: any): Promise<void>
@@ -209,7 +209,7 @@ ocariot.pubUpdateApplication(message)
 ```
 ---
 
-##### Método para publicar um usuário que foi removido da plataforma.
+##### Método para publicar o evento UserDeleteEvent no barramento.
 
 ```TypeScript
 pubDeleteUser(user: any): Promise<void>
@@ -230,7 +230,7 @@ ocariot.pubDeleteUser(message)
 
 ---
 
-##### Método para publicar a instituição que foi removida da plataforma.
+##### Método para publicar o evento InstitutionDeleteEvent no barramento.
 
 ```TypeScript
 pubDeleteInstitution(institution: any): Promise<void>
