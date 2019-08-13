@@ -1,7 +1,7 @@
 ### Table of Contents
 - [Connection Configuration](#connection-configuration)
-  - [IConnectionConfigs](iconnectionconfigs)
-  - [IConnectionOptions](#iconnetionoptions)
+  - [IConnectionConfigs](#iconnectionconfigs)
+  - [IConnectionOptions](#iconnectionoptions)
   - [ISSLOptions](#issloptions)
 - [Events](#events)
 - [Close](#close)
