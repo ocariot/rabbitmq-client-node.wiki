@@ -8,7 +8,7 @@
    1. Publish Account Message
    2. Publish Activity Message
    3. Publish General Message
-4. Subscribe Message
+4. [Subscribe Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Message)
    1. Subscribe Account Message
    2. Subscribe Activity Message
    3. Subscribe General Message
