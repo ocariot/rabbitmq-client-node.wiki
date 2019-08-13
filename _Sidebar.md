@@ -12,10 +12,10 @@
    1. [Subscribe Account Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Account-Message)
    2. [Subscribe Activity Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Activity-Message)
    3. [Subscribe General Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-General-Message)
-5. Resource Provider
-   1. Account Microservice Resource Provider
-   2. Activity Microservice Resource Provider
-   3. General Resource Provider
+5. [Resource Provider](https://github.com/ocariot/rabbitmq-client-node/wiki/Resource-Provider)
+   1. [Account Microservice Resource Provider]()
+   2. [Activity Microservice Resource Provider]()
+   3. [General Resource Provider]()
 6. Resource Requester
    1. Account Microservice Resource Requester
       1. Promise Version
