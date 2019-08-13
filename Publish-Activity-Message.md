@@ -1,6 +1,20 @@
+### Table of Contents
+- [Publicação do evento PhysicalActivitySaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivitysaveevent-no-barramento)
+- [Publicação do evento PhysicalActivityUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivityupdateevent-no-barramento)
+- [Publicação do evento PhysicalActivityDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivitydeleteevent-no-barramento)
+- [Publicação do evento SleepSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepsaveevent-no-barramento)
+- [Publicação do evento SleepUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepupdateevent-no-barramento)
+- [Publicação do evento SleepDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepdeleteevent-no-barramento)
+- [Publicação do evento WeightSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-weightsaveevent-no-barramento)
+- [Publicação do evento WeightDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-weightdeleteevent-no-barramento)
+- [Publicação do evento BodyFatSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-bodyfatsaveevent-no-barramento)
+- [Publicação do evento BodyFatDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-bodyfatdeleteevent-no-barramento)
+- [Publicação do evento EnvironmentSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-environmentsaveevent-no-barramento)
+- [Publicação do evento EnvironmentDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-environmentdeleteevent-no-barramento)
+
 *Parâmetro:*
 
-- `\<resourceName>: any` - Messagem que será encaminhada atráves do barramento;
+- `<resourceName>: any` - Messagem que será encaminhada atráves do barramento;
 
 *Retorno:*
 
@@ -8,7 +22,7 @@
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento PhysicalActivitySaveEvent no barramento
 ```TypeScript
 pubSavePhysicalActivity(activity: any): Promise<void>
 ```
@@ -16,7 +30,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -75,7 +89,7 @@ ocariot.pubSavePhysicalActivity(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento PhysicalActivityUpdateEvent no barramento
 ```TypeScript
 pubUpdatePhysicalActivity(activity: any): Promise<void>
 ```
@@ -83,7 +97,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -143,7 +157,7 @@ ocariot.pubUpdatePhysicalActivity(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento PhysicalActivityDeleteEvent no barramento
 ```TypeScript
 pubDeletePhysicalActivity(activity: any): Promise<void>
 ```
@@ -151,7 +165,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -210,7 +224,7 @@ ocariot.pubDeletePhysicalActivity(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento SleepSaveEvent no barramento
 ```TypeScript
 pubSaveSleep(sleep: any): Promise<void>
 ```
@@ -218,7 +232,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "3bc1274329fb282470e45004",
@@ -267,7 +281,7 @@ ocariot.pubSaveSleep(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento SleepUpdateEvent no barramento
 ```TypeScript
 pubUpdateSleep(sleep: any): Promise<void>
 ```
@@ -275,7 +289,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "3bc1274329fb282470e45004",
@@ -324,7 +338,7 @@ ocariot.pubUpdateSleep(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento SleepDeleteEvent no barramento
 ```TypeScript
 pubDeleteSleep(sleep: any): Promise<void>
 ```
@@ -332,7 +346,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "3bc1274329fb282470e45004",
@@ -381,7 +395,7 @@ ocariot.pubDeleteSleep(message)
 ```
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento WeightSaveEvent no barramento
 ```TypeScript
 pubSaveWeight(weight: any): Promise<void>
 ```
@@ -389,7 +403,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -405,7 +419,7 @@ ocariot.pubSaveWeight(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento WeightDeleteEvent no barramento
 ```TypeScript
 pubDeleteWeight(weight: any): Promise<void>
 ```
@@ -413,7 +427,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -429,7 +443,7 @@ ocariot.pubDeleteWeight(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento BodyFatSaveEvent no barramento
 ```TypeScript
 pubSaveBodyFat(bodyfat: any): Promise<void>
 ```
@@ -437,7 +451,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -452,7 +466,7 @@ ocariot.pubSaveBodyFat(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento BodyFatDeleteEvent no barramento
 ```TypeScript
 pubDeleteBodyFat(bodyfat: any): Promise<void>
 ```
@@ -460,7 +474,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -476,7 +490,7 @@ ocariot.pubDeleteBodyFat(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento EnvironmentSaveEvent no barramento
 ```TypeScript
 pubSaveEnvironment(environment: any): Promise<void>
 ```
@@ -484,7 +498,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
@@ -512,7 +526,7 @@ ocariot.pubSaveEnvironment(message)
 
 ---
 
-##### Método para publicar dos dados salvos de uma atividade
+##### Método para publicar o evento EnvironmentDeleteEvent no barramento
 ```TypeScript
 pubDeleteEnvironment(environment: any): Promise<void>
 ```
@@ -520,7 +534,7 @@ Exemplo de utilização:
 ```TypeScript
 import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: RabbitMQClient = new RabbitMQClient("Activity Tracking")
 
 const message = {
     "id": "5a62be07de34500146d9c544",
