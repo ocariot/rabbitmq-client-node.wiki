@@ -10,7 +10,8 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
  
 ### Installation
 
-    npm install ocariot-pubsubjs
+    npm install @ocariot/rabbitmq-client-node
+
 ---  
 ### Synopsis
 Exemplos de uso básico da biblioteca:
