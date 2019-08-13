@@ -2,15 +2,10 @@
 Library for publish and subscribe events on the OCARIoT platform message bus.
 
 ### Table of Contents
-- [Message Bus Configuration](#message-bus-configuration)
 - [Installation](#installation)
 - [Synopsis](#synopsis)
-- [Connection](#connection)
-- [Close](#close)
 - [Example Publish and Subscribe Message](#example-publish-and-subscribe-message)
 - [Example Resource Provider and Request](#example-resource-provider-and-request)
-- [Logs Emission Manager](#logs-emission-manager)
-- [Events](#events)
 
 ### Message Bus Configuration
 
