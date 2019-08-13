@@ -83,7 +83,7 @@ Exemplo de utilização:
 ```TypeScript
     pubUpdateEducator(educator: any): Promise<void>
 ```
-##### Exemplo de utilização:
+Exemplo de utilização:
 
 ```TypeScript
 const message = {
