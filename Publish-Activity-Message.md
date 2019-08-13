@@ -81,6 +81,64 @@ pubUpdatePhysicalActivity(activity: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "name": "Walk",
+    "start_time": "2018-12-14T12:52:59Z",
+    "end_time": "2018-12-14T13:12:37Z",
+    "duration": 1178000,
+    "calories": 109,
+    "steps": 1407,
+    "levels": [
+        {
+            "name": "sedentary",
+            "duration": 120000
+        },
+        {
+            "name": "lightly",
+            "duration": 60000
+        },
+        {
+            "name": "fairly",
+            "duration": 540000
+        },
+        {
+            "name": "very",
+            "duration": 420000
+        }
+    ],
+    "heart_rate": {
+        "average": 107,
+        "out_of_range_zone": {
+            "min": 30,
+            "max": 91,
+            "duration": 0
+        },
+        "fat_burn_zone": {
+            "min": 91,
+            "max": 127,
+            "duration": 600000
+        },
+        "cardio_zone": {
+            "min": 127,
+            "max": 154,
+            "duration": 0
+        },
+        "peak_zone": {
+            "min": 154,
+            "max": 220,
+            "duration": 0
+        }
+    },
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubUpdatePhysicalActivity(message)
+
 ```
 
 ---
@@ -329,6 +387,20 @@ pubSaveWeight(weight: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "timestamp": "2019-06-20T14:40:00Z",
+    "value": 70.2,
+    "unit": "kg",
+    "child_id": "5a62be07de34500146d9c544",
+    "body_fat": 20.1
+}
+
+ocariot.pubSaveWeight(message)
 ```
 
 ---
@@ -339,6 +411,20 @@ pubDeleteWeight(weight: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "timestamp": "2019-06-20T14:40:00Z",
+    "value": 70.2,
+    "unit": "kg",
+    "child_id": "5a62be07de34500146d9c544",
+    "body_fat": 20.1
+}
+
+ocariot.pubDeleteWeight(message)
 ```
 
 ---
@@ -349,6 +435,19 @@ pubSaveBodyFat(bodyfat: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "timestamp": "2019-06-20T14:40:00Z",
+    "value": 20.2,
+    "unit": "%",
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubSaveBodyFat(message)
 ```
 
 ---
@@ -359,6 +458,20 @@ pubDeleteBodyFat(bodyfat: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "timestamp": "2019-06-20T14:40:00Z",
+    "value": 20.2,
+    "unit": "%",
+    "child_id": "5a62be07de34500146d9c544"
+}
+
+ocariot.pubDeleteBodyFat(message)
+
 ```
 
 ---
@@ -369,6 +482,32 @@ pubSaveEnvironment(environment: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "institution_id": "5a62be07de34500146d9c624",
+    "location": {
+        "local": "indoor",
+        "room": "Bloco H sala 01",
+        "latitude": -7.2100766,
+        "longitude": -35.9175756
+    },
+    "temperature": {
+        "value": 28.6,
+        "unit": "°C"
+    },
+    "humidity": {
+        "value": 42.2,
+        "unit": "%"
+    },
+    "climatized": true,
+    "timestamp": "2018-11-19T14:40:00Z"
+}
+
+ocariot.pubSaveEnvironment(message)
 ```
 
 ---
@@ -379,4 +518,30 @@ pubDeleteEnvironment(environment: any): Promise<void>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+
+const message = {
+    "id": "5a62be07de34500146d9c544",
+    "institution_id": "5a62be07de34500146d9c624",
+    "location": {
+        "local": "indoor",
+        "room": "Bloco H sala 01",
+        "latitude": -7.2100766,
+        "longitude": -35.9175756
+    },
+    "temperature": {
+        "value": 28.6,
+        "unit": "°C"
+    },
+    "humidity": {
+        "value": 42.2,
+        "unit": "%"
+    },
+    "climatized": true,
+    "timestamp": "2018-11-19T14:40:00Z"
+}
+
+ocariot.pubDeleteEnvironment(message)
 ```
