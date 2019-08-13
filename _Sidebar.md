@@ -24,4 +24,4 @@
    3. General Resource Requester
       1. Promise Version
       2. Callback Version
-7. Logs Emission
+7. [Logs Emission](https://github.com/ocariot/rabbitmq-client-node/wiki/Logs-Emission)
