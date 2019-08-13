@@ -14,7 +14,9 @@ Library for publish and subscribe events on the OCARIoT platform message bus.
     npm install ocariot-pubsubjs
 ---  
 ### Synopsis
-Exemplo de aplicação utilizando a biblioteca:
+Exemplos de uso básico da biblioteca:
+
+### Example Publish and Subscribe Message with only connection
 
 Em geral o exemplo a seguir demonstra o estabelecimento de uma conexão, na qual deseja-se publicar e receber os próprios ventos emitidos através do barramento. Para realizar isto é necessário os seguintes passos: 
 
