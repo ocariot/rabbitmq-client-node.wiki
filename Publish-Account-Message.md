@@ -78,7 +78,7 @@ Exemplo de utilização:
 
 ---
 
-##### Método para publicar os dados atulizados de um educador específico.
+##### Método para publicar os dados atualizados de um educador específico.
 
 ```TypeScript
     pubUpdateEducator(educator: any): Promise<void>
@@ -126,7 +126,7 @@ const message = {
 ```
 ---
 
-##### Método para publicar a atualização dos dados de um específico profissional de saúde
+##### Método para publicar os dados atualizados de um específico profissional de saúde.
 
 ```TypeScript
     pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
@@ -175,7 +175,7 @@ const message = {
 
 ---
 
-##### Método para publicar a atualização dos dados
+##### Método para publicar os dados atualizados de uma aplicação específica.
 
 ```TypeScript
     pubUpdateApplication(application: any): Promise<void>
@@ -202,7 +202,7 @@ const message = {
 
 ---
 
-##### Método
+##### Método para publicar um usuário que foi removido da plataforma.
 
 ```TypeScript
     pubDeleteUser(user: any): Promise<void>
@@ -219,7 +219,7 @@ const message = {
 
 ---
 
-##### Método
+##### Método para publicar a instituição que foi removida da plataforma.
 
 ```TypeScript
     pubDeleteInstitution(institution: any): Promise<void>
