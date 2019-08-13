@@ -1,16 +1,16 @@
 ### Table of Contents
 - [Publicação do evento PhysicalActivitySaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-physicalactivitysaveevent-no-barramento)
-- [Publicação do evento PhysicalActivityUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivityupdateevent-no-barramento)
-- [Publicação do evento PhysicalActivityDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-physicalactivitydeleteevent-no-barramento)
-- [Publicação do evento SleepSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepsaveevent-no-barramento)
-- [Publicação do evento SleepUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepupdateevent-no-barramento)
-- [Publicação do evento SleepDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-sleepdeleteevent-no-barramento)
-- [Publicação do evento WeightSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-weightsaveevent-no-barramento)
-- [Publicação do evento WeightDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-weightdeleteevent-no-barramento)
-- [Publicação do evento BodyFatSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-bodyfatsaveevent-no-barramento)
-- [Publicação do evento BodyFatDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-bodyfatdeleteevent-no-barramento)
-- [Publicação do evento EnvironmentSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-environmentsaveevent-no-barramento)
-- [Publicação do evento EnvironmentDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/_edit#m%C3%A9todo-para-publicar-o-evento-environmentdeleteevent-no-barramento)
+- [Publicação do evento PhysicalActivityUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-physicalactivityupdateevent-no-barramento)
+- [Publicação do evento PhysicalActivityDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-physicalactivitydeleteevent-no-barramento)
+- [Publicação do evento SleepSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-sleepsaveevent-no-barramento)
+- [Publicação do evento SleepUpdateEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-sleepupdateevent-no-barramento)
+- [Publicação do evento SleepDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-sleepdeleteevent-no-barramento)
+- [Publicação do evento WeightSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/t#m%C3%A9todo-para-publicar-o-evento-weightsaveevent-no-barramento)
+- [Publicação do evento WeightDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-weightdeleteevent-no-barramento)
+- [Publicação do evento BodyFatSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-bodyfatsaveevent-no-barramento)
+- [Publicação do evento BodyFatDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-bodyfatdeleteevent-no-barramento)
+- [Publicação do evento EnvironmentSaveEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-environmentsaveevent-no-barramento)
+- [Publicação do evento EnvironmentDeleteEvent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message/#m%C3%A9todo-para-publicar-o-evento-environmentdeleteevent-no-barramento)
 
 *Parâmetro:*
 
