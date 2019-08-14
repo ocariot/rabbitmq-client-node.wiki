@@ -32,7 +32,7 @@
 ---
 ##### Método para solicitar o recurso PhysicalActivities
 ```TypeScript
-getPhysicalActivities(query: string, callback: (err, result) => any): void
+getPhysicalActivities(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -41,7 +41,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso PhysicalActivitiesLogs
 
 ```TypeScript
-getPhysicalActivitiesLogs(resource: string, date_start: number, date_end: number, callback: (err, result) => any): void
+getPhysicalActivitiesLogs(resource: string, date_start: number, date_end: number, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -50,7 +50,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Sleep
 
 ```TypeScript
-getSleep(query: string, callback: (err, result) => any): void
+getSleep(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -59,7 +59,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Weights
 
 ```TypeScript
-getWeights(query: string, callback: (err, result) => any): void
+getWeights(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -68,7 +68,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso BodyFats
 
 ```TypeScript
-getBodyFats(query: string, callback: (err, result) => any): void
+getBodyFats(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -77,7 +77,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Enviroments
 
 ```TypeScript
-getEnviroments(query: string, callback: (err, result) => any): void 
+getEnviroments(query: string, callback: (err, result) => void): void 
 ```
 Exemplo de utilização:
 ```TypeScript
