@@ -25,7 +25,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -51,7 +51,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -68,7 +68,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -85,7 +85,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -102,7 +102,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
