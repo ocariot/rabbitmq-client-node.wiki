@@ -2,22 +2,33 @@
 - [Callback Version](#callback-version)
 - [Promise Version](#promise-version)
 
-##### Callback Version  
+#### Callback Version  
 
 *Parâmetros:*
 
 *Retorno:*
 
+---
+##### Método para solicitar o recurso PhysicalActivitiesLogs
 ```TypeScript
     getResource(name: string, params: any[], callback: (...any) => any): void
 ```
-
-##### Promise Version 
+Exemplo de utilização:
+```TypeScript
+```
+---
+#### Promise Version 
 
 *Parâmetros:*
 
 *Retorno:*
 
+---
+##### Método para solicitar o recurso PhysicalActivitiesLogs
 ```TypeScript
     getResource(name: string, params: any[]): Promise<any>
 ```
+Exemplo de utilização:
+```TypeScript
+```
+
