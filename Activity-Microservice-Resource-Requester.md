@@ -20,7 +20,7 @@
 
 - `query: string` - O parâmetro query é uma string e deve seguir à nomenclatura de query strings da API REST. https://github.com/nutes-uepb/query-strings-parser/wiki/3.4-Filtering. Com isso, é possível realizar filtragens por recursos fornecidos por uma determinada função;
 - `callback: (err, result) => void` - Função que será executada quando a ocorrência de um erro for registrado ou quando obtiver a resposta da requisição realizada;
-    - `err: Error` - Caso ocorra algum erro, este será neste parâmetro do callback; 
+    - `err: Error` - Caso ocorra algum erro, este parâmetro do callback o retornará; 
     - `result: any` - Objeto recebido como resultado da requisição realizada;
 - `resource: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs), referente ao nome do recurso que se deseja soliticar os logs emitidos;
 - `dateStart: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs), referente a data inicial que deseja-se soliticar os logs emitidos;
