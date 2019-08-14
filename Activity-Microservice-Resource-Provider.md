@@ -15,7 +15,7 @@
  - `date_end: string` - Parâmetro utilizado ao prover o recurso [PhysicalActivitiesLogs](#método-para-prover-o-recurso-PhysicalActivitiesLogs), data final que deseja-se recuperar os logs emitidos;
 
  *Retorno:*
-- `void` - As funções executadas terão retorno. Possíveis erros de conexão com o barramento deverão ser tratados.
+- `void` - As funções executadas não terão retorno. Possíveis erros de conexão com o barramento deverão ser tratados.
 
  ##### Método para prover o recurso PhysicalActivities.
 ```TypeScript
