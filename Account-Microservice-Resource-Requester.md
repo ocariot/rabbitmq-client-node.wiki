@@ -28,7 +28,7 @@
 
 ##### Método para solicitar o recurso Children
 ```TypeScript
-    getChildren(query: string, callback: (err, result) => any): void
+getChildren(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -37,7 +37,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Families
 
 ```TypeScript
-    getFamilies(query: string, callback: (err, result) => any): void
+getFamilies(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -46,7 +46,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso FamilyChildren
 
 ```TypeScript
-    getFamilyChildren(family_id: number, callback: (err, result) => any): void
+getFamilyChildren(family_id: number, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -55,7 +55,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Educators
 
 ```TypeScript
-    getEducators(query: string, callback: (err, result) => any): void
+getEducators(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -64,7 +64,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso EducatorChildrenGroups
 
 ```TypeScript
-    getEducatorChildrenGroups(educator_id: number, callback: (err, result) => any): void
+getEducatorChildrenGroups(educator_id: number, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -73,7 +73,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso HealthProfessionals
 
 ```TypeScript
-    getHealthProfessionals(query: string, callback: (err, result) => any): void
+getHealthProfessionals(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -82,7 +82,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso HealthProfessionalChildrenGroups
 
 ```TypeScript
-    getHealthProfessionalChildrenGroups(healthprofessional_id: number, callback: (err, result) => any): void
+getHealthProfessionalChildrenGroups(healthprofessional_id: number, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -91,7 +91,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Applications
 
 ```TypeScript
-    getApplications(query: string, callback: (err, result) => any): void
+getApplications(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -100,7 +100,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Institutions
 
 ```TypeScript
-    getInstitutions(query: string, callback: (err, result) => any): void
+getInstitutions(query: string, callback: (err, result) => any): void
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -116,7 +116,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Children
 
 ```TypeScript
-    getChildren(query: string): Promise<any>
+getChildren(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -125,7 +125,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Families
 
 ```TypeScript
-    getFamilies(query: string): Promise<any>
+getFamilies(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -134,7 +134,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso FamilyChildren
 
 ```TypeScript
-    getFamilyChildren(family_id: number): Promise<any>
+getFamilyChildren(family_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -143,7 +143,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Educators
 
 ```TypeScript
-    getEducators(query: string): Promise<any>
+getEducators(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -152,7 +152,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso EducatorChildrenGroups
 
 ```TypeScript
-    getEducatorChildrenGroups(educator_id: number): Promise<any>
+getEducatorChildrenGroups(educator_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -161,7 +161,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso HealthProfessionals
 
 ```TypeScript
-    getHealthProfessionals(query: string): Promise<any>
+getHealthProfessionals(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -170,7 +170,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso HealthProfessionalChildrenGroups
 
 ```TypeScript
-    getHealthProfessionalChildrenGroups(healthprofessional_id: number): Promise<any>
+getHealthProfessionalChildrenGroups(healthprofessional_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -179,7 +179,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Applications
 
 ```TypeScript
-    getApplications(query: string): Promise<any>
+getApplications(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
@@ -188,7 +188,7 @@ Exemplo de utilização:
 ##### Método para solicitar o recurso Institutions
 
 ```TypeScript
-    getInstitutions(query: string): Promise<any>
+getInstitutions(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
