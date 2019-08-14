@@ -18,7 +18,7 @@
  - `healthprofessional_id: number` - Parâmetro utilizado ao prover o recurso [HealthProfessionalChildrenGroups](#método-para-prover-o-recurso-HealthProfessionalChildrenGroups), retornanado para requisição realizada um profissional de saúde com o respectivo id;
  
  *Retorno:*
- - `void` - As funções executadas terão retorno. Possíveis erros de conexão com o barramento deverão ser tratados.
+ - `void` - As funções executadas não terão retorno. Possíveis erros de conexão com o barramento deverão ser tratados.
 
 ##### Método para prover o recurso Children.
 ```TypeScript
