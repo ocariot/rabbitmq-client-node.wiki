@@ -9,7 +9,7 @@
 *Retorno:*
 
 ---
-##### Método para solicitar o recurso PhysicalActivitiesLogs
+##### Método para solicitar o recurso oferecido por outro microserviço no barramento.
 ```TypeScript
     getResource(name: string, params: any[], callback: (...any) => any): void
 ```
@@ -24,7 +24,7 @@ Exemplo de utilização:
 *Retorno:*
 
 ---
-##### Método para solicitar o recurso PhysicalActivitiesLogs
+##### Método para solicitar o recurso oferecido por outro microserviço no barramento.
 ```TypeScript
     getResource(name: string, params: any[]): Promise<any>
 ```
