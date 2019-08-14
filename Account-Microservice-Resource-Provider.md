@@ -13,9 +13,9 @@
 
  - `listener` - Parâmetro referente a implementação do recurso fornecido por algum dos métodos listados a seguir;
  - `query: string` - O parâmetro query é uma string e deve seguir à nomenclatura de query strings da API REST. https://github.com/nutes-uepb/query-strings-parser/wiki/3.4-Filtering. Com isso, é possível realizar filtragens por recursos fornecidos por uma determinada função;
- - `familyId: number` - Parâmetro utilizado ao prover o recurso [FamilyChildren](#método-para-prover-o-recurso-FamilyChildren), retornanado para requisição realizada uma família com o respectivo id;
- - `educatorId: number` - Parâmetro utilizado ao prover o recurso [EducatorChildrenGroups](#método-para-prover-o-recurso-EducatorChildrenGroups), retornanado para requisição realizada um educador com o respectivo id;
- - `healthprofessionalId: number` - Parâmetro utilizado ao prover o recurso [HealthProfessionalChildrenGroups](#método-para-prover-o-recurso-HealthProfessionalChildrenGroups), retornanado para requisição realizada um profissional de saúde com o respectivo id;
+ - `familyId: number` - Parâmetro utilizado ao prover o recurso [FamilyChildren](#método-para-prover-o-recurso-FamilyChildren), retornando para requisição realizada uma família com o respectivo id;
+ - `educatorId: number` - Parâmetro utilizado ao prover o recurso [EducatorChildrenGroups](#método-para-prover-o-recurso-EducatorChildrenGroups), retornando para requisição realizada um educador com o respectivo id;
+ - `healthprofessionalId: number` - Parâmetro utilizado ao prover o recurso [HealthProfessionalChildrenGroups](#método-para-prover-o-recurso-HealthProfessionalChildrenGroups), retornando para requisição realizada um profissional de saúde com o respectivo id;
  
  *Retorno:*
  - `void` - As funções executadas não terão retorno. Possíveis erros de conexão com o barramento deverão ser tratados.
@@ -28,7 +28,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -45,7 +45,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -62,7 +62,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -79,7 +79,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -96,7 +96,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -113,7 +113,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -130,7 +130,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -147,7 +147,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
@@ -164,7 +164,7 @@ Exemplo de utilização:
 
 ```TypeScript
 // ... outras importações
-import { RabbitMQClient } from "ocariot-pubsubjs"
+import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
 const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
 
