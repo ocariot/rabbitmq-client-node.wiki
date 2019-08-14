@@ -26,4 +26,4 @@
    3. [General Resource Requester](https://github.com/ocariot/rabbitmq-client-node/wiki/General-Resource-Requester)
       1. [Callback Version](https://github.com/ocariot/rabbitmq-client-node/wiki/General-Resource-Requester#callback-version)
       2. [Promise Version](https://github.com/ocariot/rabbitmq-client-node/wiki/General-Resource-Requester#promise-version)
-7. [Logs Emission](https://github.com/ocariot/rabbitmq-client-node/wiki/Logs-Emission)
+7. [Logs Emission](https://github.com/ocariot/rabbitmq-client-node/wiki/7.-Logs-Emission)
