@@ -19,16 +19,24 @@
 
  ##### Método para prover o recurso PhysicalActivities.
 ```TypeScript
-    providePhysicalActivities(listener: (query: string) => any): void
+providePhysicalActivities(listener: (query: string) => any): void
 ```
 Exemplo de utilização:
 
 ```TypeScript
+// ... outras importações
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
+
+ocariot.providePhysicalActivities((query) => {
+    return repository.find(query)
+})
 ```
 ---
 ##### Método para prover o recurso PhysicalActivitiesLogs.
 ```TypeScript
-    providePhysicalActivitiesLogs(listener: (resource: string, date_start: string, date_end: string) => any): void
+providePhysicalActivitiesLogs(listener: (resource: string, date_start: string, date_end: string) => any): void
 ```
 Exemplo de utilização:
 
@@ -37,36 +45,68 @@ Exemplo de utilização:
 ---
 ##### Método para prover o recurso Sleep.
 ```TypeScript
-    provideSleep(listener: (query: string) => any): void
+provideSleep(listener: (query: string) => any): void
 ```
 Exemplo de utilização:
 
 ```TypeScript
+// ... outras importações
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
+
+ocariot.provideSleep((query) => {
+    return repository.find(query)
+})
 ```
 ---
 ##### Método para prover o recurso Weight.
 ```TypeScript
-    provideWeight(listener: (query: string) => any): void
+provideWeight(listener: (query: string) => any): void
 ```
 Exemplo de utilização:
 
 ```TypeScript
+// ... outras importações
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
+
+ocariot.provideWeight((query) => {
+    return repository.find(query)
+})
 ```
 ---
 ##### Método para prover o recurso BodyFats.
 ```TypeScript
-    provideBodyFats(listener: (query: string) => any): void
+provideBodyFats(listener: (query: string) => any): void
 ```
 Exemplo de utilização:
 
 ```TypeScript
+// ... outras importações
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
+
+ocariot.provideBodyFats((query) => {
+    return repository.find(query)
+})
 ```
 ---
 ##### Método para prover o recurso Enviroments.
 ```TypeScript
-    provideEnviroments(listener: (query: string) => any): void
+provideEnviroments(listener: (query: string) => any): void
 ```
 Exemplo de utilização:
 
 ```TypeScript
+// ... outras importações
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("account.app")
+
+ocariot.provideEnviroments((query) => {
+    return repository.find(query)
+})
 ```
