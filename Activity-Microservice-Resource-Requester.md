@@ -18,7 +18,16 @@
 
 *Parâmetros:*
 
+- `query: string` - O parâmetro query é uma string e deve seguir à nomenclatura de query strings da API REST. https://github.com/nutes-uepb/query-strings-parser/wiki/3.4-Filtering. Com isso, é possível realizar filtragens por recursos fornecidos por uma determinada função;
+- `callback: (err, result) => void` - Função que será executada quando a ocorrência de um erro for registrado ou quando obtiver a resposta da requisição realizada;
+    - `err: Error` - Caso ocorra algum erro, este será neste parâmetro do callback; 
+    - `result: any` - Objeto recebido como resultado da requisição realizada;
+- `resource: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs), referente ao nome do recurso que se deseja soliticar os logs emitidos;
+- `dateStart: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs), referente a data inicial que deseja-se soliticar os logs emitidos;
+- `dateEnd: number` -  Parâmetro utilizado ao prover o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs), referente a data final que deseja-se soliticar os logs emitidos;
+
 *Retorno:*
+- `void` - As funções executadas não terão retorno. Possíveis erros de conexão com o barramento serão retornados no primeiro parâmetro do callback.
 
 ---
 ##### Método para solicitar o recurso PhysicalActivities
@@ -76,10 +85,15 @@ Exemplo de utilização:
 ---
 
 #### Promise Version 
-
 *Parâmetros:*
 
+- `query: string` - O parâmetro query é uma string e deve seguir à nomenclatura de query strings da API REST. https://github.com/nutes-uepb/query-strings-parser/wiki/3.4-Filtering. Com isso, é possível realizar filtragens por recursos fornecidos por uma determinada função;
+- `resource: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs-1), referente ao nome do recurso que se deseja soliticar os logs emitidos;
+- `dateStart: number` - Parâmetro utilizado ao requisitar o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs-1), referente a data inicial que deseja-se soliticar os logs emitidos;
+- `dateEnd: number` -  Parâmetro utilizado ao prover o recurso [PhysicalActivitiesLogs](#método-para-solicitar-o-recurso-PhysicalActivitiesLogs-1), referente a data final que deseja-se soliticar os logs emitidos;
+
 *Retorno:*
+- ` Promise<any>` - Terá como retorno do objeto referente a requisição realizada. Possíveis erros de conexão com o barramento serão emitidos através deste Promise;
 
 ---
 ##### Método para solicitar o recurso PhysicalActivities
