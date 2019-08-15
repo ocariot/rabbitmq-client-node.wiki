@@ -238,7 +238,7 @@ const message = {
     "id": "3bc1274329fb282470e45004",
     "start_time": "2018-08-18T01:40:30Z",
     "end_time": "2018-08-18T09:52:30Z",
-    "duration": 29520000,
+    "duration": 660000,
     "pattern": {
         "data_set": [
             {
@@ -295,7 +295,7 @@ const message = {
     "id": "3bc1274329fb282470e45004",
     "start_time": "2018-08-18T01:40:30Z",
     "end_time": "2018-08-18T09:52:30Z",
-    "duration": 29520000,
+    "duration": 660000,
     "pattern": {
         "data_set": [
             {
