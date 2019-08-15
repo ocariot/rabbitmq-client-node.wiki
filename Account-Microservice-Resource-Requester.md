@@ -40,6 +40,38 @@ getChildren(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, children) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(children)
+}
+
+const query = "?id=5a62be07de34500146d9c544"
+
+ocariot.getChildren(query, responseMessage)
+```
+
+Exemplo de resposta:
+```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "BR9999",
+    "gender": "male",
+    "age": 11,
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00",
+    "last_sync": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Families
@@ -49,6 +81,41 @@ getFamilies(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, families) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(families)
+}
+
+const query = "?username=family01"
+
+ocariot.getFamilies(query, responseMessage)
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "username": "family01",
+        "children": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "username": "BR9999",
+                "institution_id": "5a62be07de34500146d9c624"
+            }
+        ],
+        "institution_id": "5a62be07de34500146d9c624",
+        "last_login": "2018-11-19T14:40:00"
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso FamilyChildren
@@ -58,6 +125,37 @@ getFamilyChildren(family_id: number, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, children) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(children)
+}
+
+ocariot.getFamilyChildren('5a62be07de34500146d9c544', responseMessage)
+```
+Exemplo de resposta:
+```TypeScript
+{
+  "id": "5a62be07de34500146d9c544",
+  "username": "family01",
+  "children": [
+    {
+      "id": "5a62be07de34500146d9c544",
+      "username": "BR9999",
+      "institution_id": "5a62be07de34500146d9c624"
+    }
+  ],
+  "institution_id": "5a62be07de34500146d9c624",
+  "last_login": "2018-11-19T14:40:00"
+}
 ```
 ---
 ##### Método para solicitar o recurso Educators
@@ -67,6 +165,48 @@ getEducators(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, educators) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(educators)
+}
+
+const query = "?institution_id=5a62be07de34500146d9c624"
+
+ocariot.getEducators(query, responseMessage)
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "username": "educator01",
+        "children_groups": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "name": "Group One",
+                "school_class": "4th Grade",
+                "children": [
+                    {
+                        "id": "5a62be07de34500146d9c544",
+                        "username": "BR9999",
+                        "institution_id": "5a62be07de34500146d9c624"
+                    }
+                ]
+            }
+        ],
+        "institution_id": "5a62be07de34500146d9c624",
+        "last_login": "2018-11-19T14:40:00"
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso EducatorChildrenGroups
@@ -76,6 +216,38 @@ getEducatorChildrenGroups(educator_id: number, callback: (err, result) => void):
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, childrenGroups) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(childrenGroups)
+}
+
+ocariot.getEducatorChildrenGroups('5a62be07de34500146d9c544', responseMessage)
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "name": "Group One",
+        "school_class": "4th Grade",
+        "children": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "username": "BR9999",
+                "institution_id": "5a62be07de34500146d9c624"
+            }
+        ]
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso HealthProfessionals
@@ -84,6 +256,9 @@ Exemplo de utilização:
 getHealthProfessionals(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
+```TypeScript
+```
+Exemplo de resposta:
 ```TypeScript
 ```
 ---
@@ -95,6 +270,9 @@ getHealthProfessionalChildrenGroups(healthprofessional_id: number, callback: (er
 Exemplo de utilização:
 ```TypeScript
 ```
+Exemplo de resposta:
+```TypeScript
+```
 ---
 ##### Método para solicitar o recurso Applications
 
@@ -104,6 +282,9 @@ getApplications(query: string, callback: (err, result) => void): void
 Exemplo de utilização:
 ```TypeScript
 ```
+Exemplo de resposta:
+```TypeScript
+```
 ---
 ##### Método para solicitar o recurso Institutions
 
@@ -111,6 +292,9 @@ Exemplo de utilização:
 getInstitutions(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
+```TypeScript
+```
+Exemplo de resposta:
 ```TypeScript
 ```
 ---
@@ -134,6 +318,35 @@ getChildren(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?id=5a62be07de34500146d9c544"
+
+ocariot.getChildren(query)
+    .then(children => {
+        // use o recurso weight
+        console.log(children)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
+```
+Exemplo de resposta:
+```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "BR9999",
+    "gender": "male",
+    "age": 11,
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00",
+    "last_sync": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Families
@@ -143,6 +356,39 @@ getFamilies(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?username=family01"
+
+ocariot.getFamilies(query)
+    .then(families => {
+        // use o recurso weight
+        console.log(families)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "username": "family01",
+        "children": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "username": "BR9999",
+                "institution_id": "5a62be07de34500146d9c624"
+            }
+        ],
+        "institution_id": "5a62be07de34500146d9c624",
+        "last_login": "2018-11-19T14:40:00"
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso FamilyChildren
@@ -152,6 +398,35 @@ getFamilyChildren(family_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+ocariot.getFamilyChildren('5a62be07de34500146d9c544')
+    .then(children => {
+        // use o recurso weight
+        console.log(children)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
+```
+Exemplo de resposta:
+```TypeScript
+{
+  "id": "5a62be07de34500146d9c544",
+  "username": "family01",
+  "children": [
+    {
+      "id": "5a62be07de34500146d9c544",
+      "username": "BR9999",
+      "institution_id": "5a62be07de34500146d9c624"
+    }
+  ],
+  "institution_id": "5a62be07de34500146d9c624",
+  "last_login": "2018-11-19T14:40:00"
+}
 ```
 ---
 ##### Método para solicitar o recurso Educators
@@ -161,6 +436,46 @@ getEducators(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?institution_id=5a62be07de34500146d9c624"
+
+ocariot.getEducators(query)
+    .then(educators => {
+        // use o recurso weight
+        console.log(educators)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "username": "educator01",
+        "children_groups": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "name": "Group One",
+                "school_class": "4th Grade",
+                "children": [
+                    {
+                        "id": "5a62be07de34500146d9c544",
+                        "username": "BR9999",
+                        "institution_id": "5a62be07de34500146d9c624"
+                    }
+                ]
+            }
+        ],
+        "institution_id": "5a62be07de34500146d9c624",
+        "last_login": "2018-11-19T14:40:00"
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso EducatorChildrenGroups
@@ -170,6 +485,37 @@ getEducatorChildrenGroups(educator_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+ocariot.getEducatorChildrenGroups("5a62be07de34500146d9c544")
+    .then(childrenGroups => {
+        // use o recurso weight
+        console.log(childrenGroups)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
+
+```
+Exemplo de resposta:
+```TypeScript
+[
+    {
+        "id": "5a62be07de34500146d9c544",
+        "name": "Group One",
+        "school_class": "4th Grade",
+        "children": [
+            {
+                "id": "5a62be07de34500146d9c544",
+                "username": "BR9999",
+                "institution_id": "5a62be07de34500146d9c624"
+            }
+        ]
+    }
+]
 ```
 ---
 ##### Método para solicitar o recurso HealthProfessionals
@@ -178,6 +524,9 @@ Exemplo de utilização:
 getHealthProfessionals(query: string): Promise<any>
 ```
 Exemplo de utilização:
+```TypeScript
+```
+Exemplo de resposta:
 ```TypeScript
 ```
 ---
@@ -189,6 +538,9 @@ getHealthProfessionalChildrenGroups(healthprofessional_id: number): Promise<any>
 Exemplo de utilização:
 ```TypeScript
 ```
+Exemplo de resposta:
+```TypeScript
+```
 ---
 ##### Método para solicitar o recurso Applications
 
@@ -198,6 +550,9 @@ getApplications(query: string): Promise<any>
 Exemplo de utilização:
 ```TypeScript
 ```
+Exemplo de resposta:
+```TypeScript
+```
 ---
 ##### Método para solicitar o recurso Institutions
 
@@ -205,5 +560,8 @@ Exemplo de utilização:
 getInstitutions(query: string): Promise<any>
 ```
 Exemplo de utilização:
+```TypeScript
+```
+Exemplo de resposta:
 ```TypeScript
 ```
