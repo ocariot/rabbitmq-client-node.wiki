@@ -257,9 +257,48 @@ getHealthProfessionals(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, healthProfessionals) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(healthProfessionals)
+}
+
+const query = "?username=healthprofessional01"
+
+ocariot.getHealthProfessionals(query, responseMessage)
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "healthprofessional01",
+    "children_groups": [
+      {
+        "id": "5a62be07de34500146d9c544",
+        "name": "Group One",
+        "school_class": "4th Grade",
+        "children": [
+          {
+            "id": "5a62be07de34500146d9c544",
+            "username": "BR9999",
+            "institution_id": "5a62be07de34500146d9c624"
+          }
+        ]
+      }
+    ],
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso HealthProfessionalChildrenGroups
@@ -269,9 +308,38 @@ getHealthProfessionalChildrenGroups(healthprofessional_id: number, callback: (er
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, childrenGroups) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(childrenGroups)
+}
+
+ocariot.getHealthProfessionalChildrenGroups("5a62be07de34500146d9c624", responseMessage)
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "name": "Group One",
+    "school_class": "4th Grade",
+    "children": [
+      {
+        "id": "5a62be07de34500146d9c544",
+        "username": "BR9999",
+        "institution_id": "5a62be07de34500146d9c624"
+      }
+    ]
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Applications
@@ -281,9 +349,35 @@ getApplications(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, applications) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(applications)
+}
+
+const query = "?username=APPBR01&institution_id=5a62be07de34500146d9c624"
+
+ocariot.getApplications(query, responseMessage)
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "APPBR01",
+    "application_name": "Raspberry Pi 3 Model B+",
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Institutions
@@ -293,9 +387,36 @@ getInstitutions(query: string, callback: (err, result) => void): void
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+function responseMessage(err, institution) {
+    if (err) {
+        // Tratamento do erro
+        console.log(err)
+        return
+    }
+    // use o recurso weight
+    console.log(institution)
+}
+
+const query = "?id=5a62be07de34500146d9c544"
+
+ocariot.getInstitutions(query, responseMessage)
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c624",
+    "type": "Institute of Scientific Research",
+    "name": "NUTES/UEPB",
+    "address": "Av. Juvêncio Arruda, S/N - Universitário, Campina Grande - PB, 58429-600",
+    "latitude": -7.2100766,
+    "longitude": -35.9175756
+  }
+]
 ```
 ---
 
@@ -525,9 +646,46 @@ getHealthProfessionals(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?username=healthprofessional01"
+
+ocariot.getHealthProfessionals(query)
+    .then(healthProfessionals => {
+        // use o recurso weight
+        console.log(healthProfessionals)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "healthprofessional01",
+    "children_groups": [
+      {
+        "id": "5a62be07de34500146d9c544",
+        "name": "Group One",
+        "school_class": "4th Grade",
+        "children": [
+          {
+            "id": "5a62be07de34500146d9c544",
+            "username": "BR9999",
+            "institution_id": "5a62be07de34500146d9c624"
+          }
+        ]
+      }
+    ],
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso HealthProfessionalChildrenGroups
@@ -537,9 +695,36 @@ getHealthProfessionalChildrenGroups(healthprofessional_id: number): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+ocariot.getHealthProfessionalChildrenGroups("5a62be07de34500146d9c624")
+    .then(childrenGroups => {
+        // use o recurso weight
+        console.log(childrenGroups)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "name": "Group One",
+    "school_class": "4th Grade",
+    "children": [
+      {
+        "id": "5a62be07de34500146d9c544",
+        "username": "BR9999",
+        "institution_id": "5a62be07de34500146d9c624"
+      }
+    ]
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Applications
@@ -549,9 +734,33 @@ getApplications(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?username=APPBR01&institution_id=5a62be07de34500146d9c624"
+
+ocariot.getApplications(query)
+    .then(applications => {
+        // use o recurso weight
+        console.log(applications)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c544",
+    "username": "APPBR01",
+    "application_name": "Raspberry Pi 3 Model B+",
+    "institution_id": "5a62be07de34500146d9c624",
+    "last_login": "2018-11-19T14:40:00"
+  }
+]
 ```
 ---
 ##### Método para solicitar o recurso Institutions
@@ -561,7 +770,32 @@ getInstitutions(query: string): Promise<any>
 ```
 Exemplo de utilização:
 ```TypeScript
+import { RabbitMQClient } from "ocariot-pubsubjs"
+
+const ocariot: RabbitMQClient = new RabbitMQClient("activity.app")
+
+const query = "?id=5a62be07de34500146d9c544"
+
+ocariot.getInstitutions(query)
+    .then(institution => {
+        // use o recurso weight
+        console.log(institution)
+    })
+    .catch(err => {
+        // Tratamento do erro
+        console.log(err)
+    })
 ```
 Exemplo de resposta:
 ```TypeScript
+[
+  {
+    "id": "5a62be07de34500146d9c624",
+    "type": "Institute of Scientific Research",
+    "name": "NUTES/UEPB",
+    "address": "Av. Juvêncio Arruda, S/N - Universitário, Campina Grande - PB, 58429-600",
+    "latitude": -7.2100766,
+    "longitude": -35.9175756
+  }
+]
 ```
