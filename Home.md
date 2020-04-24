@@ -4,7 +4,7 @@
 
 --------
 
-High abstraction client, subscribed to TypeScript for message handling in the OCARIoT platform RabbitMQ event bus.
+High abstraction client, written in TypeScript for message handling in the OCARIoT platform RabbitMQ event bus.
 
 
 ### Installation
@@ -14,7 +14,7 @@ npm install @ocariot/rabbitmq-client-node
 
 ### Connection
 
-You do not have to worry about handling RabbitMQ connections, the library itself will perform all necessary procedures to establish and reestablish the connection as needed. You only need to provide the necessary configurations in the OcariotRabbitMQClient class constructor and use the methods to publish, subscribe, provide resources, and execute queries.
+You do not have to worry about handling RabbitMQ connections, the library itself will perform all necessary procedures to establish and reestablish the connection as needed. You only need to provide the necessary settings when instantiating the OcariotRabbitMQClient class constructor and use the methods to publish, subscribe, provide resources, and/or execute queries.
 
 ```typescript=
 import {
@@ -37,13 +37,13 @@ const ocariotRabbitMQ: IOcariotRabbitMQClient = new OcariotRabbitMQClient(
     options // Options used in connection. Is optional
 )
 ```
-So far, there is no connection to the RabbitMQ instance, the connection is created only when any publish, subscribe, resource provisioning, or resource lookup operation is performed. Therefore, depending on usage, 1 to 4 connections will be created at most, one for publication, one for subscription, one for resource provisioning, and one for resource query. For more information [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/1.-Connection).
+The above code just instantiates RabbitMQ, with no connection yet, a connection is created only when any of the available operations are performed. Therefore, depending on usage, 1 to 4 connections will be created at most, one for publication, one for subscription, one for resource provisioning, and one for resource query. For more information [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/2.-Connection).
 
-**NOTE:** Be careful when instantiating the library, make sure the instance is unique throughout the application. You can **use the singleton pattern** *(software design pattern)* to avoid unwanted situations such as too many connections.
+**NOTE:** Be careful when instantiating the library, make sure the instance is unique throughout the application. You can **use the singleton pattern** *(software design pattern)* to avoid unwanted situations such as having too many connections being created.
 
 ### Publish
 
-To publish events to the message bus, use one of the functions that begins with `pub`, for example, to publish the saved physical activity event, use the `pubSavePhysicalActivity(activity)` function.
+To publish events on the message bus, you can use any function that has the prefix `pub` in its name, for example, to publish the saved physical activity event, use the `pubSavePhysicalActivity(activity)` function.
 
 ```typescript=
 ocariotRabbitMQ
@@ -65,60 +65,50 @@ ocariotRabbitMQ
     })
 ```
 
-If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connectionautomatically and the event will be published as soon as the connection is established and shortly after the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/2.-Publish).
+If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/3.-Publish).
 
 ### Subscribe
 
-To subscribe to events on the message bus, use one of the functions beginning with `sub`, for example to subscribe to the deleted user event use the `subDeleteUser(callback)` function.
+To subscribe to events on the message bus you can use any function that has the prefix `sub` in its name, for example, to subscribe to the deleted user event use the `subDeleteUser(callback)` function.
 
 ```typescript=
 ocariotRabbitMQ
     .subDeleteUser(message => {
-            console.log('Event received:', message)
-            // {
-            //     "event_name": "UserDeleteEvent",
-            //     "timestamp": "2019-09-08T23:31:11.627Z",
-            //     "user": {
-            //         "id": "5a62be07de34500146d9c544",
-            //         "type": "child",
-            //         "username": "BR9999",
-            //         ...
-            //     }
-            // }
+            // Do what you want with the received event
         }
     )
-    .then(() => console.log('Subscribe successfully registered!'))
+    .then(() => console.log('Subscribe to UserDeleteEvent successfully registered!'))
     .catch(e => console.log(`Subscribe error: ${e.message}`))
 ```
 
-As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/3.-Subscribe).
+As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/4.-Subscribe-Message).
 
 ### Resource Provide
 
-To provide a resource on the message bus, use one of the functions beginning with `provide`. By providing a resource, it will be available for other services to consult, for example, to provide the Physical Activity resource, just use the `providePhysicalActivities (query)` function.
-To make it easier for those who query the resource, the query string concept applied in the REST API is used. This makes it possible to perform queries with filters. When a function has the `query` parameter, it indicates that the resource provider must interpret and use the query string to return the requested data. The [query-strings-parser](https://www.npmjs.com/package/query-strings-parser) library can be used as it transforms a query string into the format interpreted by MongoDB as long as the query string is in the known format.
+To provide a resource on the message bus, you can use any function that has the prefix `provide` in its name. By providing a resource, it will be available to be consulted by other services. For example, to provide the Physical Activity resource, just use the `providePhysicalActivities (query)` function.
+To make it easier for those who query the resource, the query string concept applied in the REST API is used. This makes it possible to perform queries with filters. When a function has the `query` parameter, it indicates that the resource provider must interpret and use the query string to return the requested data. The [query-strings-parser](https://www.npmjs.com/package/query-strings-parser) library can be used as it transforms a query string into the format interpreted by MongoDB, as long as the query string be in the known format.
 
 ```typescript=
 ocariotRabbitMQ
     .providePhysicalActivities((query: string) => {
-        // Search your database using the query and return the data.
+        // Search in your database using the query and return the data.
         // You can use lib https://www.npmjs.com/package/query-strings-parser
         // to handle query string for use in MongoDB queries
         return physicalActivities
     })
     .then(() => {
-        console.log('Successfully provided resource.')
+        console.log('PhysicalActivity resource provided successfully.')
     })
     .catch((err) => {
-        console.log(`Error providing resource: ${err.message}`)
+        console.log(`Error providing PhysicalActivity resource: ${err.message}`)
     })
 ```
-**Remote Procedure Call *(RPC)*** is used for this functionality. As with publishing and subscribing when you provide a resource and have a connection, it will be available for consultation immediately otherwise, the library will attempt to establish the connection automatically, and when the connection is successfully established, the resource is available. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/4.-Resource-Provide).
+**Remote Procedure Call *(RPC)*** is used for this functionality. As with publishing and subscribing when you provide a resource and have a connection, it will be available for consultation immediately, otherwise the library will attempt to establish the connection automatically, and when the connection is successfully established, the resource will be available. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/5.-Resource-Provider).
 
 
 ### Resource Query
 
-To query a resource available on the message bus, use one of the functions beginning with `get`, for example, to query all physical activity of the child with ID *5a62be07d6f33400146c9b61* registered in the period *2019-06-07* to *2019-08-01*, use the `getPhysicalActivities(query)` function passing the following query string `'?start_time=gte:2019-06-07&start_time=lt:2019-08-01&child_id=5a62be07d6f33400146c9b61'`
+To query a resource available on the message bus, you can use any function that has the prefix `get` in its name, for example, to query all physical activities of the child with ID *5a62be07d6f33400146c9b61* registered in the period *2019-06-07* to *2019-08-01*, use the `getPhysicalActivities(query)` function passing the following query string `'?start_time=gte:2019-06-07&start_time=lt:2019-08-01&child_id=5a62be07d6f33400146c9b61'`
 
 ```typescript=
 ocariotRabbitMQ
@@ -133,12 +123,22 @@ ocariotRabbitMQ
         console.log(`Error querying resource: ${err.message}`)
     })
 ```
-As with resource provisioning, RPC is used. When you request a resource and have a connection, the requested resource provider will receive the notification immediately and must process the request. otherwise, the library will attempt to establish the connection automatically and execute the query process when the connection is established. **It is noteworthy that, unlike publication, subscription, and provider, queries will have the maximum duration to receive a response equivalent to the total milliseconds provided in `rpcTimeout` present in library constructor options, with their default value 5000 (5 seconds).** For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/5.-Resource-Query).
+As with resource provisioning, RPC is used. When you request a resource and have a connection, the requested resource provider will receive the notification immediately and must process the request, otherwise the library will attempt to establish the connection automatically and execute the query process when the connection is established. **It is worth mentioning that, unlike publication, subscription and provider, queries will have a maximum duration to receive a response, equivalent to the total milliseconds provided in `rpcTimeout`, an attribute present in the options of the lib constructor (with its default value being 5000 - > 5 seconds).** For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/6.-Resource-Query).
 
 ----
 
 [Changelog](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md)
- - Version [1.0.3](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v103-2017-07-09)
+ - Version [1.6.1](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v161-2020-04-08)
+ - Version [1.6.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v160-2020-04-08)
+ - Version [1.5.1](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v151-2020-03-27)
+ - Version [1.5.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v150-2020-03-26)
+ - Version [1.4.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v140-2019-11-25)
+ - Version [1.3.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v130-2019-10-29)
+ - Version [1.2.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v120-2019-10-18)
+ - Version [1.1.0](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v110-2019-10-17)
+ - Version [1.0.5](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v105-2019-09-30)
+ - Version [1.0.4](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v104-2019-09-09)
+ - Version [1.0.3](https://github.com/ocariot/rabbitmq-client-node/blob/master/CHANGELOG.md#v103-2019-09-09)
 
 [//]: # (These are reference links used in the body of this note.)
 [license-image]: https://img.shields.io/badge/license-Apache%202-blue.svg
