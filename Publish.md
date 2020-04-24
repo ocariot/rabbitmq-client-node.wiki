@@ -1,7 +1,13 @@
-Para realizar a troca de mensagens, a biblioteca utiliza exchange de tipo direct, que por sua vez utiliza chaves de roteamento,
-onde a mensagem é roteada para as filas cuja chave de ligação corresponde exatamente à chave de roteamento da mensagem. Para mais detalhes desses conceitos consulte [aqui >>](https://www.cloudamqp.com/blog/2015-09-03-part4-rabbitmq-for-beginners-exchanges-routing-keys-bindings.html#direct-exchange). Mas você não precisa se preocupar em enteder todos os conceitos, pois para publicação no barramento de mensagens vocẽ não precisa se preocupar com criação/gerenciamento de conexão, canal ou exchange, a biblioteca irá fazer toda a parte pesada para você. Além do mais, existem funções específicas que definem cada evento suportado pela plataforma OCARIoT. Atualmente estão definidos eventos dos microserviçoes **Account**, **IoT Tracking** e do **Data Sync Agent**. Além das funções específicas, existe a função genérica chamada de `pub()` que possibilita a publicação de eventos genéricos, isso é útil para publicação de eventos que não foram registrados ainda na biblioteca, entretanto, no cenário ideal o seu uso deve ser evitado, pois possibilita publicação de eventos que não estão seguindo o padrão pré-definido. 
+In order to exchange messages, the library uses direct type exchange, which in turn uses routing keys, where the message is routed to the queues whose binding connection key exactly matches the message routing key. For more details on these concepts see [here >>](https://www.cloudamqp.com/blog/2015-09-03-part4-rabbitmq-for-beginners-exchanges-routing-keys-bindings.html#direct-exchange).
 
-Todo evento publicado através das funções registradas possuem a mensagem no seguinte padrão:
+But you don't have to worry about understanding all the concepts, because to publish on the message bus you don't have to worry about creating/managing connection, channel or exchange, the library will do all the heavy lifting for you. 
+
+In addition, there are specific functions that define each event supported by the OCARIoT platform. Currently, events from the **Account**, **IoT Tracking**, **Data Sync Agent**, **Food** and **Notification** microservices are defined.
+
+There is also a generic function called `pub ()` that allows the publication of generic events, this is useful for publishing events that have not yet been registered in the library, however, in the ideal scenario, its use should be avoided , as it allows the publication of events that are not following the pre-defined pattern.
+
+Every event published through registered functions has the message in the following pattern:
+
 ```js
 {
    "event_name": string,
@@ -9,15 +15,16 @@ Todo evento publicado através das funções registradas possuem a mensagem no s
    "{RESOURCE}": object
 }
 ```
-- **event_name**: Nome do evento em camel case no formato `{RESOURCE}{ACTION}Event`. 
-    - **{RESOURCE}** - Nome do recurso. Por exemplo, `User`
-    - **{ACTION}** - Ação que o evento representa. Por exemplo, `Delete`
-    **Exemplo:** `UserDeleteEvent`
+- **event_name**: Camel case event name in format `{RESOURCE}{ACTION}Event`. 
+  - **{RESOURCE}** - Resource name. For example, `User`.
+  - **{ACTION}** - Action that the event represents. For example, `Delete`
+  - **Exemplo:** `UserDeleteEvent`
     
-- **timestamp**: Data e hora do momento em que o evento foi publicado no formato UTC de acordo com a ISO 8601. Por exemplo, `2019-07-16T11:42:09.424Z`
-- **{RESOURCE}**: Nome do recurso em caixa baixa que representa o evento. Por exemplo, `user`. O seu valor deverá ser o objeto com os dados do recurso.
+- **timestamp**: Date and time of the moment when the event was published in UTC format according to ISO 8601. For example, `2019-07-16T11:42:09.424Z`
+- **{RESOURCE}**: Name of the lowercase resource that represents the event. For example, `user` or `physicalactivity`. Its value must be the object with the resource data.
 
-Sendo assim, quando o microserviço **Account** publicar o evento `UserDeleteEvent`, a mensagem publicada terá o seguinte formato:
+Therefore, when the **Account** microservice publishes the `UserDeleteEvent` event, the published message will have the following format:
+
 ```js
 {
   "event_name": "UserDeleteEvent",
@@ -30,41 +37,21 @@ Sendo assim, quando o microserviço **Account** publicar o evento `UserDeleteEve
 }
 ```
 
-A própria biblioteca se encarrega de montar a mensagem no formato estabelecido, bastando você passar como parâmetro o recurso que representa o evento. Para os casos em que é utilizado a função genérica, você deve montar a mensagem no formato ilustrado acima para que seja mantido o padrão nas trocas de mensagens. 
+The library itself is responsible for assembling the message in the established format, just pass as a parameter the resource that will be sent through the event. In cases where the generic function is used, you must assemble the message in the format illustrated above, to maintain the message exchange pattern.
 
 
-### Lista de eventos resgistrados por microserviço
-Cada microserviço da plataforma OCARIoT, é responsável por publicar os eventos pertinentes aos recursos do seu próprio domínio.
+### Library pub events
+
+Each OCARIoT microservice is responsible for publishing events relevant to the resources of its own domain. Below are links to pages that describe the events already defined by the library, separated by microservice:
 
 - [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account)
-    1. `pubSaveChild(child: any): Promise<void>`
-    2. `pubUpdateChild(child: any): Promise<void>`
-    3. `pubUpdateFamily(family: any): Promise<void>`
-    4. `pubUpdateEducator(educator: any): Promise<void>`
-    5. `pubUpdateHealthProfessional(healthprofessional: any): Promise<void>`
-    6. `pubUpdateApplication(application: any): Promise<void>`
-    7. `pubDeleteInstitution(institution: any): Promise<void>` 
-    8. `pubDeleteUser(user: any): Promise<void>`
 
 - [IoT Tracking](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-IoT-Tracking)
-    1. `pubSavePhysicalActivity(activity: any): Promise<void>`
-    2. `pubUpdatePhysicalActivity(activity: any): Promise<void>`
-    3. `pubDeletePhysicalActivity(activity: any): Promise<void>`
-    4. `pubSaveSleep(sleep: any): Promise<void>`
-    5. `pubUpdateSleep(sleep: any): Promise<void>`
-    6. `pubDeleteSleep(sleep: any): Promise<void>`
-    7. `pubSaveWeight(weight: any): Promise<void>`
-    8. `pubDeleteWeight(weight: any): Promise<void>`
-    9. `pubSaveEnvironment(environment: any): Promise<void>`
-    10. `pubDeleteEnvironment(environment: any): Promise<void>`
-    11. `pubSaveLog(log: any): Promise<void>`
+
 - [Data Sync Agent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-DS-Agent)
-    1. `pubSyncPhysicalActivity(activity: any): Promise<void>`
-    2. `pubSyncSleep(sleep: any): Promise<void>`
-    3. `pubSyncWeight(weight: any): Promise<void>`
-    4. `pubSyncLog(log: any): Promise<void>`
-    5. `pubFitbitLastSync(fitbit: any): Promise<void>`
-    6. `pubFitbitAuthError(fitbit: any): Promise<void>`
     
+- [Food](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Food)
+
+- [Notification](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Notification)
+
 - [General Event](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Event)
-    1. `pub(routingKey: string, message: any): Promise<void>`
