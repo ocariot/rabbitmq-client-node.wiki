@@ -6,7 +6,7 @@ In addition to these methods, a general method was created, making it possible t
 
 ### Library sub events
 
-Below are links to pages that describe the subscribe events already defined by the library, separated by microservice:
+Below are links to pages that describe the `subscribe` events already defined by the library, separated by microservice:
 
 - [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Account-Message)
 
