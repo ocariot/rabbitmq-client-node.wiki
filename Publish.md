@@ -42,7 +42,7 @@ The library itself is responsible for assembling the message in the established 
 
 ### Library pub events
 
-Each OCARIoT microservice is responsible for publishing events relevant to the resources of its own domain. Below are links to pages that describe the events already defined by the library, separated by microservice:
+Each OCARIoT microservice is responsible for publishing events relevant to the resources of its own domain. Below are links to pages that describe the publish events already defined by the library, separated by microservice:
 
 - [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account)
 
