@@ -37,7 +37,7 @@ const ocariotRabbitMQ: IOcariotRabbitMQClient = new OcariotRabbitMQClient(
     options // Options used in connection. Is optional
 )
 ```
-The above code just instantiates RabbitMQ, with no connection yet, a connection is created only when any of the available operations are performed. Therefore, depending on usage, 1 to 4 connections will be created at most, one for publication, one for subscription, one for resource provisioning, and one for resource query. For more information [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/2.-Connection).
+The above code just instantiates RabbitMQ, with no connection yet, a connection is created only when any of the available operations are performed. Therefore, depending on usage, 1 to 4 connections will be created at most, one for publication, one for subscription, one for resource provisioning, and one for resource query. For more information [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection).
 
 **NOTE:** Be careful when instantiating the library, make sure the instance is unique throughout the application. You can **use the singleton pattern** *(software design pattern)* to avoid unwanted situations such as having too many connections being created.
 
@@ -65,7 +65,7 @@ ocariotRabbitMQ
     })
 ```
 
-If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/3.-Publish).
+If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish).
 
 ### Subscribe
 
@@ -81,7 +81,7 @@ ocariotRabbitMQ
     .catch(e => console.log(`Subscribe error: ${e.message}`))
 ```
 
-As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/4.-Subscribe-Message).
+As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Message).
 
 ### Resource Provide
 
@@ -103,7 +103,7 @@ ocariotRabbitMQ
         console.log(`Error providing PhysicalActivity resource: ${err.message}`)
     })
 ```
-**Remote Procedure Call *(RPC)*** is used for this functionality. As with publishing and subscribing when you provide a resource and have a connection, it will be available for consultation immediately, otherwise the library will attempt to establish the connection automatically, and when the connection is successfully established, the resource will be available. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/5.-Resource-Provider).
+**Remote Procedure Call *(RPC)*** is used for this functionality. As with publishing and subscribing when you provide a resource and have a connection, it will be available for consultation immediately, otherwise the library will attempt to establish the connection automatically, and when the connection is successfully established, the resource will be available. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Resource-Provider).
 
 
 ### Resource Query
@@ -123,7 +123,7 @@ ocariotRabbitMQ
         console.log(`Error querying resource: ${err.message}`)
     })
 ```
-As with resource provisioning, RPC is used. When you request a resource and have a connection, the requested resource provider will receive the notification immediately and must process the request, otherwise the library will attempt to establish the connection automatically and execute the query process when the connection is established. **It is worth mentioning that, unlike publication, subscription and provider, queries will have a maximum duration to receive a response, equivalent to the total milliseconds provided in `rpcTimeout`, an attribute present in the options of the lib constructor (with its default value being 5000 - > 5 seconds).** For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/6.-Resource-Query).
+As with resource provisioning, RPC is used. When you request a resource and have a connection, the requested resource provider will receive the notification immediately and must process the request, otherwise the library will attempt to establish the connection automatically and execute the query process when the connection is established. **It is worth mentioning that, unlike publication, subscription and provider, queries will have a maximum duration to receive a response, equivalent to the total milliseconds provided in `rpcTimeout`, an attribute present in the options of the lib constructor (with its default value being 5000 - > 5 seconds).** For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Resource-Query).
 
 ----
 
