@@ -1,5 +1,5 @@
-
 ### Table of Contents
+
 - [Connection Configuration](#Connection-Configuration)
   - [IConnectionConfig](#IConnectionConfig)
   - [IConnectionOption](#IConnectionOption)
@@ -9,7 +9,7 @@
 
 ### Connection Configuration
 
-Todo gerenciamento de conexão com o RabbitMQ é realizado de forma automática e silenciosa. Sendo assim, você não precisa se preocupar com ela, basta fornecer apenas as cofigurações necessárias no construtor da classe `OcariotRabbitMQClient`. O seu construtor possui três parâmetros: `appName`, `connParams` e `options`.
+All connection management with RabbitMQ is carried out automatically and silently. So, you don't have to worry about it, just provide the necessary settings in the constructor of the `OcariotRabbitMQClient` class. Its constructor has three parameters: `appName`, `connParams` and `connOptions`.
 
 
 ```typescript
@@ -20,18 +20,20 @@ Todo gerenciamento de conexão com o RabbitMQ é realizado de forma automática 
     )
 ```
 
-- `appName: string` - Nome do microserviço que irá se conectar com o barramento. Esse nome é utilizado pela biblioteca na criação dos recursos no RabbitMQ, como por exemplo, a fila usada para subscribe. Sendo assim, um nome sugestivo é extremamente recomendado, por exemplo, para o serviço de Account um bom nome seria `account.app`.
-- `connParams?: IConnectionConfigs | string` - Parâmetro referente a passagem das configurações da conexão. É possível realizar a passagem de tais informações através da interface `IConnectionConfig`, ou através da string URI _(Recomendado, pois facilita a integração com o Docker)_. A string URI deve seguir o seguinte formato: 
+- `appName: string` - Name of the microservice that will connect to the bus. This name is used by the library when creating resources in RabbitMQ, such as the queue used to subscribe. Therefore, a suggestive name is highly recommended, for example, for the Account service a good name would be `account.app`.
+- `connParams?: IConnectionConfig | string` - Parameter related to the provision of the connection settings. It is possible to provide such information through the `IConnectionConfig` interface, or through a URI string _(Recommended, as it facilitates integration with Docker)_. The URI string must follow the following format:
+ 
   > `<protocol>://<user>:<password>@<ip>:<port>`. 
   
-  Por exemplo: `"amqp://app.account:pass_account@localhost:5672"`
+  For example: `"amqp://account.app:account_pass@localhost:5672"`
   Default value: `"amqp://guest:guest@127.0.0.1:5672"`
 
-- `options?: IConnectionOption` - Opções associadas ao estabelecimento da conexão e opções gerais.
+- `connOptions?: IConnectionOption` - Options associated with establishing the connection and general options.
 
 
 #### IConnectionConfig
-Interface usada para definir as configurações de conexão. Ela substitui a string URI.
+
+Interface used to configure connection settings. It replaces the URI string.
 
 ```typescript
 interface IConnectionConfig {
@@ -39,23 +41,24 @@ interface IConnectionConfig {
     hostname?: string,
     port?: number,
     username?: string,
-    password?: string,
+    password?: string
 }
 ```
-Os parâmetros opcionais não informadas assumem os valores padrões.
+
+The optional parameters not informed assume the default values.
 
 | Attribute| Description | Default 
 | -------- | -------- | -------- |
-| `protocol` | Utilizado para estabelecer o tipo de comunicação, podendo ser `amqp` ou `amqps`. Ao usar conexão SSL/TLS assegure-se que o protocolo seja `amqps`. | `amqp` |
-| `hostname` | O host para o qual a conexão TCP subjacente é estabelecida, podendo ser endereço IP ou nome do host. No caso conexão SS/TLS, assegure-se de está usando o DNS registrado no certificado, gerado a partir de uma autoridade de certificação. | `127.0.0.1` |
-| `port` | O número da porta na qual a conexão TCP subjacente é estabelecida. | `5672`
-| `username` | Nome do usuário (App) para autenticação no RabbitMQ. Antes de usar a biblioteca assegure-se de que o usuário esteja criado. | `guest` |
-| `password` | Senha do usuário (App) para autenticação no RabbitMQ. | `guest` |
+| `protocol` | Used to establish the type of communication, which can be `amqp` or` amqps`. When using SSL/TLS connection make sure that the protocol is `amqps`. | `amqp` |
+| `hostname` | The host to which the underlying TCP connection is established, which can be an IP address or host name. In the case of the SSL/TLS connection, make sure you are using the DNS registered in the certificate, generated from a certification authority. | `127.0.0.1` |
+| `port` | The port number on which the underlying TCP connection is established. | `5672`
+| `username` | User (App) name for authentication in RabbitMQ. Before using the library, make sure that the user is created. | `guest` |
+| `password` | User (App) password for authentication in RabbitMQ. | `guest` |
 
 
 #### IConnectionOption
 
-Inteface usada para definir opções úteis para a conexão, como a quantidade máxima de tentativas que serão realizadas para estabelecer a conexão com o barramento, bem como o intervalo entre cada uma das tentativas. Além disso, é possível definir opções capazes de habilitar/desabilitar conexões SSL/TLS. E ainda, definir a configuração capaz de receber as próprias mensagens publicadas no barramento, isso útil para ambientes de testes. 
+Interface used to define useful options for the connection, such as the maximum number of attempts that will be made to establish the connection with the bus, as well as the interval between each attempt. In addition, it is possible to define attributes capable of enabling/disabling SSL/TLS connections. In addition, defining the attribute that makes it possible to receive your own messages published on the bus, this is useful for test environments.
 
 ```typescript
 interface IConnectionOption {
@@ -69,15 +72,15 @@ interface IConnectionOption {
 
 | Attribute| Description | Default |
 | -------- | -------- | -------- |
-| `retries` | Defini quantas vezes a biblioteca irá tentar conectar/reconectar quando uma conexão não existir ou for perdida. Se o valor for `0`, o total de tentativas será infinito. | `0`  |
-| `interval` | Defini o intervalo entre as tentativas de conexão/reconexão em milisegundos. | `1000` |
-| `rcpTimeout` | Defini o tempo máximo que uma requisição por um recurso aguardará por uma resposta. | `5000` |
-| `receiveFromYourself` | Utilizada para habilitar ou desabilitar o recebimento de eventos que você mesmo publica através de uma mesma conexão com o barramento. | `false` |
-| `sslOptions` | Interface responsável por definir as configurações para o establecimento de conexões SSL/TLS. | `{}` |
-
+| `retries` | Defines how many times the library will attempt to connect/reconnect when a connection does not exist or has been lost. If the value is '0', the total number of attempts will be infinite. | `0`  |
+| `interval` | Sets the interval between connection/reconnection attempts in milliseconds. | `1000` |
+| `rcpTimeout` | Defines the maximum time that a request for a resource will wait for a response. | `5000` |
+| `receiveFromYourself` | Used to enable or disable the receipt of events that you publish through the same bus connection. | `false` |
+| `sslOptions` | Interface responsible for configuring the settings for establishing SSL/TLS connections. | `{}` |
 
 #### ISSLOptions
-Interface responsável por definir as configurações para o establecimento de conexão SSL/TLS.
+
+Interface responsible for configuring the settings for establishing an SSL / TLS connection.
 
 ```typescript
 interface ISSLOptions {
@@ -86,39 +89,42 @@ interface ISSLOptions {
     passphrase?: string
     ca?: Buffer[]
 }
-
 ```
 
 | Attribute| Description | Default |
 | -------- | -------- | -------- |
-| `cert` | Referente ao certificado cliente. | `undefined` | 
-| `key` | Referente a chave secreta do cliente. | `undefined` | 
-| `passphrase` | Frase secreta de proteção a chave secreta do cliente. | `undefined` | 
-| `ca` |Array contendo todas os certificados gerados de entidades de cerficicações reconhecidas. | `[]` | 
+| `cert` | Option referring to the client's certificate. | `undefined` | 
+| `key` | Option referring to the client's secret key. | `undefined` | 
+| `passphrase` | Pass phrase to protect the customer's secret key. | `undefined` | 
+| `ca` | Array containing all certificates generated from recognized certification entities. | `[]` | 
 
 <br/>
 
-**NOTE:**  Para uma melhor performace cada instância da biblioteca poderá ter de 1 a 4 conexões. Por isso, a importância de que você garanta que a instância seja única em todo ciclo de vida da sua aplicação. As conexões são dividades em:
-- Uma conexão para publicação
-- Uma conexão para inscrição em eventos
-- Uma conexão para fornecimentos de recursos (RPC Server)
-- Uma conexão para consulta por recursos (RPC Client)
+**NOTE:**  For a better performance, each instance of the library may have 1 to 4 connections. Therefore, the importance of ensuring that the instance is unique throughout the life cycle of your application. Connections are divides in:
 
-O número de conexões ativas está relacionado ao uso, pois uma conexão será aberta apenas quando for necessário. Por exemplo, se você realizar várias publicações e inscrição em diversos eventos, duas conexões serão abertas, uma para as operações de publish e outra para as operações de subscribe. Sendo assim, o total de conexões estão relacionados ao uso e não a quantidade de operações realizadas.
+- A connection for publishing
+- A connection for event subscribe
+- A connection for resource provisioning (RPC Server)
+- A connection for resource query (RPC Client)
+
+The number of active connections is related to usage, as a connection will only be opened when necessary. For example, if you perform multiple publications and subscribe to different events, two connections will be opened, one for publish operations and one for subscribe operations. Therefore, the total number of connections is related to usage and not the number of operations performed.
 
 ----
 
 ###  Events
-Se você deseja monitorar o status da conexão de cada operação *(publish, subscribe, resource provide and resource query)*, você pode se inscrever nos eventos disponíveis da seguinte maneira:
+
+If you want to monitor the connection status of each operation *(publish, subscribe, resource provide and resource query)*, you can subscribe to available events as follows:
 
 ```typescript
 ocariotRabbitMQ.on('sub_trying_connection', () => {
     console.log('sub_trying_connection')
 })
 ```
-Segue abaixo todos os eventos emitidos em cada situação.
 
-- Eventos emitidos quando uma conexão é fechada/perdida:
+Below are all the events broadcast in each situation.
+
+- Events emitted when a connection is closed/lost:
+
   ```typescript
     #on('pub_disconnected', () => {...})
 
@@ -129,7 +135,7 @@ Segue abaixo todos os eventos emitidos em cada situação.
     #on('rpc_client_disconnected', () => {...})
   ```
   
-- Eventos emitidos quando uma conexão que foi anteriormente estabelecida, entretanto por algum motivo perdeu a conexão e conseguiu restabelecer a conexão.
+- Events emitted when a connection that was previously established, for some reason lost the connection and was able to reestablish the connection.
 
   ```typescript
     #on('pub_reconnected', function() {...})
@@ -141,7 +147,8 @@ Segue abaixo todos os eventos emitidos em cada situação.
     #on('rpc_server_reconnected', function() {...})
   ```
   
-- Eventos emitidos durante as tentativas de se reconectar com uma conexão que foi perdida, ou durante o estabelecimento da conexão pela primeira vez.
+- Events emitted during attempts to reconnect with a lost connection or when establishing the connection for the first time.
+
   ```typescript
     #on('pub_trying_connection', () => {...})
    
@@ -151,9 +158,9 @@ Segue abaixo todos os eventos emitidos em cada situação.
    
     #on('rpc_server_trying_connection', () => {...})
   ```
-  **NOTA:** Só será disparado enquanto estiver dentro do total de tentativas de conexão/reconexão.
+  **NOTE:** It will only be triggered while it is within the total connection/reconnection attempts.
 
-- Eventos emitidos quando um erro for registrado durante a conexão. O callback destes eventos são acompanhados com o objeto do tipo `Error`.
+- Events emitted when an error is logged during the connection. The callback for these events is accompanied by an `Error` object.
 
 ```typescript
     #on('pub_connection_error', (err: Error) => {...})
@@ -170,11 +177,11 @@ Segue abaixo todos os eventos emitidos em cada situação.
 
 ### Close
 
-Utilizado para fechar todas as conexões abertadas de uma única vez.
+Used to close all open connections at once.
 
 ```typescript
     close(): Promise<void>
 ```
 
-- Ao realizar a operação com sucesso, a Promise será resolvida sinalizando que a operação `close` foi realizada com sucesso. Em caso de erro, a promisse será rejeitada retornado os detalhes do erro.
+- When performing the operation successfully, the Promise will be resolved by signaling that the `close` operation was performed successfully. In case of an error, the promise will be rejected with the error details returned.
 
