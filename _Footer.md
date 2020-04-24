@@ -1,0 +1,1 @@
+OCARIoT RabbitMQ Client Library (Full documentation)
