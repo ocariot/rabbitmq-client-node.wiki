@@ -21,11 +21,12 @@ All connection management with RabbitMQ is carried out automatically and silentl
 ```
 
 - `appName: string` - Name of the microservice that will connect to the bus. This name is used by the library when creating resources in RabbitMQ, such as the queue used to subscribe. Therefore, a suggestive name is highly recommended, for example, for the Account service a good name would be `account.app`.
-- `connParams?: IConnectionConfig | string` - Parameter related to the provision of the connection settings. It is possible to provide such information through the `IConnectionConfig` interface, or through a URI string _(Recommended, as it facilitates integration with Docker)_. The URI string must follow the following format:
+- `connParams?: IConnectionConfig | string` - Parameters related to the provision of connection settings. It is possible to provide such information through the `IConnectionConfig` interface, or through a URI string _(Recommended, as it facilitates integration with Docker)_. The URI string must follow the following format:
  
-  > `<protocol>://<user>:<password>@<ip>:<port>`. 
+  > `<protocol>://<user>:<password>@<ip>:<port>`
   
   For example: `"amqp://account.app:account_pass@localhost:5672"`
+
   Default value: `"amqp://guest:guest@127.0.0.1:5672"`
 
 - `connOptions?: IConnectionOption` - Options associated with establishing the connection and general options.
@@ -37,10 +38,10 @@ Interface used to configure connection settings. It replaces the URI string.
 
 ```typescript
 interface IConnectionConfig {
-    protocol?: string,
-    hostname?: string,
-    port?: number,
-    username?: string,
+    protocol?: string
+    hostname?: string
+    port?: number
+    username?: string
     password?: string
 }
 ```
@@ -58,7 +59,7 @@ The optional parameters not informed assume the default values.
 
 #### IConnectionOption
 
-Interface used to define useful options for the connection, such as the maximum number of attempts that will be made to establish the connection with the bus, as well as the interval between each attempt. In addition, it is possible to define attributes capable of enabling/disabling SSL/TLS connections. In addition, defining the attribute that makes it possible to receive your own messages published on the bus, this is useful for test environments.
+Interface used to define useful options for the connection, such as the maximum number of attempts that will be made to establish the connection with the bus, as well as the interval between each attempt. In addition, it is possible to define attributes capable of enabling / disabling SSL / TLS connections and also, defining the attribute that makes it possible to receive your own messages published on the bus, this is useful for test environments.
 
 ```typescript
 interface IConnectionOption {
@@ -102,12 +103,12 @@ interface ISSLOptions {
 
 **NOTE:**  For a better performance, each instance of the library may have 1 to 4 connections. Therefore, the importance of ensuring that the instance is unique throughout the life cycle of your application. Connections are divides in:
 
-- A connection for publishing
-- A connection for event subscribe
-- A connection for resource provisioning (RPC Server)
-- A connection for resource query (RPC Client)
+- A connection for publishing events;
+- A connection for event subscribe;
+- A connection for resource provisioning (RPC Server);
+- A connection for resource query (RPC Client).
 
-The number of active connections is related to usage, as a connection will only be opened when necessary. For example, if you perform multiple publications and subscribe to different events, two connections will be opened, one for publish operations and one for subscribe operations. Therefore, the total number of connections is related to usage and not the number of operations performed.
+The number of active connections is related to usage, as a connection will only be opened when necessary. For example, if you perform multiple publications and subscribe to different events,  only two connections will be opened, one for publish operations and one for subscribe operations. Therefore, the total number of connections is related to which operations are being used and not their number.
 
 ----
 
@@ -135,7 +136,7 @@ Below are all the events broadcast in each situation.
     #on('rpc_client_disconnected', () => {...})
   ```
   
-- Events emitted when a connection that was previously established, for some reason lost the connection and was able to reestablish the connection.
+- Events emitted when a connection that was previously established, for some reason, was lost and later managed to be reestablished.
 
   ```typescript
     #on('pub_reconnected', function() {...})
@@ -147,7 +148,7 @@ Below are all the events broadcast in each situation.
     #on('rpc_server_reconnected', function() {...})
   ```
   
-- Events emitted during attempts to reconnect with a lost connection or when establishing the connection for the first time.
+- Events emitted during attempts to reconnect with a lost connection or when establishing a connection for the first time.
 
   ```typescript
     #on('pub_trying_connection', () => {...})
