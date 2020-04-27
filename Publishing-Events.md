@@ -4,7 +4,7 @@ But you don't have to worry about understanding all the concepts, because to pub
 
 In addition, there are specific functions that define each event supported by the OCARIoT platform. Currently, events from the **Account**, **IoT Tracking**, **Data Sync Agent**, **Food** and **Notification** microservices are defined.
 
-There is also a generic function called `pub ()` that allows the publication of generic events, this is useful for publishing events that have not yet been registered in the library, however, in the ideal scenario, its use should be avoided , as it allows the publication of events that are not following the pre-defined pattern.
+There is also a generic function that has the signature: `pub(routingKey: string, body: any): Promise<void>` that allows the publication of generic events, this is useful for publishing events that have not yet been registered in the library, however, in the ideal scenario, its use should be avoided , as it allows the publication of events that are not following the pre-defined pattern.
 
 Every event published through registered functions has the message in the following pattern:
 
