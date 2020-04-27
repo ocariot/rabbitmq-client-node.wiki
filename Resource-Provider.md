@@ -1,8 +1,10 @@
-Similarly to the [Publish](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish) section, this section will demonstrate how to provide message events on the bus.
+This section will demonstrate how to provide resources on the bus.
 
-In general, all resources that are provided through specific methods, that is, referring to the microservices currently supported by the platform, should be implemented considering that the return of these will be the response sent to the respective requestor of the resource. 
+In general, all resources that are provided through specific methods, that is, referring to the microservices currently supported by the platform, should be implemented considering that the return of these will be the response sent to the respective requestor of the resource.
 
-In addition to these methods, a general method was created, making it possible to provide other message events that are not pre-defined in the library.
+Currently, provide methods are defined for some resources of **Account**, **IoT Tracking**, **Food** and **Data Processing** microservices.
+
+In addition to these methods, a general method that has the signature `provide(name: string, func: (...any) => any): void` was created, making it possible to provide other message events that are not pre-defined in the library.
 
 ### Library provide events
 
