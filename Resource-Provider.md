@@ -4,7 +4,7 @@ In general, all resources that are provided through specific methods, that is, r
 
 Currently, provide methods are defined for some resources of **Account**, **IoT Tracking**, **Food** and **Data Processing** microservices.
 
-In addition to these methods, a general method that has the signature `provide(name: string, func: (...any) => any): void` was created, making it possible to provide other message events that are not pre-defined in the library.
+In addition to these methods, a general method that has the signature `provide(name: string, func: (...any) => any): void` was created, making it possible to provide other resources that are not pre-defined in the library.
 
 ### Library provide events
 
