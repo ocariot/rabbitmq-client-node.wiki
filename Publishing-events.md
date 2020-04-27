@@ -20,7 +20,7 @@ Every event published through registered functions has the message in the follow
   - **{ACTION}** - Action that the event represents. For example, `Delete`
   - **Exemplo:** `UserDeleteEvent`
     
-- **timestamp**: Date and time of the moment when the event was published in UTC format according to ISO 8601. For example, `2019-07-16T11:42:09.424Z`
+- **timestamp**: Date and time of the moment when the event was published, in UTC format according to ISO 8601. For example, `2019-07-16T11:42:09.424Z`
 - **{RESOURCE}**: Name of the lowercase resource that represents the event. For example, `user` or `physicalactivity`. Its value must be the object with the resource data.
 
 Therefore, when the **Account** microservice publishes the `UserDeleteEvent` event, the published message will have the following format:
