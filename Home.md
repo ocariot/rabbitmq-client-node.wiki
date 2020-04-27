@@ -41,7 +41,7 @@ The above code just instantiates RabbitMQ, with no connection yet, a connection 
 
 **NOTE:** Be careful when instantiating the library, make sure the instance is unique throughout the application. You can **use the singleton pattern** *(software design pattern)* to avoid unwanted situations such as having too many connections being created.
 
-### Publish
+### Publishing Events
 
 To publish events on the message bus, you can use any function that has the prefix `pub` in its name, for example, to publish the saved physical activity event, use the `pubSavePhysicalActivity(activity)` function.
 
@@ -65,9 +65,9 @@ ocariotRabbitMQ
     })
 ```
 
-If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Publishing-events).
+If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Publishing-Events).
 
-### Subscribe
+### Subscribing Events
 
 To subscribe to events on the message bus you can use any function that has the prefix `sub` in its name, for example, to subscribe to the deleted user event use the `subDeleteUser(callback)` function.
 
@@ -81,7 +81,7 @@ ocariotRabbitMQ
     .catch(e => console.log(`Subscribe error: ${e.message}`))
 ```
 
-As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe).
+As with publishing, if there is a connection, the event registration will start immediately, otherwise the library will attempt to establish the connection and the promise will be resolved when the connection is successfully established, signaling that the event registration has been initialized successfully. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribing-Events).
 
 ### Resource Provide
 
