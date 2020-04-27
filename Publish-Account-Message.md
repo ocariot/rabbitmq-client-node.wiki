@@ -2,13 +2,13 @@
 
 - Event publication
 
-  - [ChildUpdateEvent](#método-para-publicar-o-evento-childupdateevent-no-barramento)
-  - [FamilyUpdateEvent](#método-para-publicar-o-evento-familyupdateevent-no-barramento)
-  - [EducatorUpdateEvent](#método-para-publicar-o-evento-educatorupdateevent-no-barramento)
-  - [HealthProfessionalUpdateEvent](#método-para-publicar-o-evento-healthprofessionalupdateevent-no-barramento)
-  - [ApplicationUpdateEvent](#método-para-publicar-o-evento-applicationupdateevent-no-barramento)
-  - [UserDeleteEvent](#método-para-publicar-o-evento-userdeleteevent-no-barramento)
-  - [InstitutionDeleteEvent](#método-para-publicar-o-evento-institutiondeleteevent-no-barramento)
+  - [ChildUpdateEvent](#method-to-publish-the-childupdateevent-event-to-the-bus)
+  - [FamilyUpdateEvent](#method-to-publish-the-familyupdateevent-event-to-the-bus)
+  - [EducatorUpdateEvent](#method-to-publish-the-educatorupdateevent-event-to-the-bus)
+  - [HealthProfessionalUpdateEvent](#method-to-publish-the-healthprofessionalupdateevent-event-to-the-bus)
+  - [ApplicationUpdateEvent](#method-to-publish-the-applicationupdateevent-event-to-the-bus)
+  - [UserDeleteEvent](#method-to-publish-the-userdeleteevent-event-to-the-bus)
+  - [InstitutionDeleteEvent](#method-to-publish-the-institutiondeleteevent-event-to-the-bus)
 
 *Parameter:*
 
