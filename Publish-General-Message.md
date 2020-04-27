@@ -1,23 +1,28 @@
-*Parâmetros:*
+*Parameters:*
 
-- `routingKey: string` - Defini a regra que será utilizada pelo exchange para realizar o rotemento de messagens;
-- `body: any` - Messagem que será encaminhada atráves do barramento;
+- `routingKey: string` - Defines the rule that will be used by the exchange to perform message routing;
+- `body: any` - Message that will be forwarded through the bus;
 
-*Retorno:*
+*Return:*
 
-- `Promise<void>` - A Promise não retornará nada, caso o subscribe no evento tenha sido realizada com sucesso. Em caso de erro, um exceção será retornada.
+- `Promise<void>` - Promise will not return anything if the event has been successfully published. In case of an error, an exception will be returned.
+
 ---
-##### Método para publicação no barramento de eventos não mapeados.
+
+##### Method to publish unmapped events to the event bus
+
 ```TypeScript
 pub(routingKey: string, body: any): Promise<void>
 ```
-Exemplo de utilização:
-```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Microservice Name")
+Example of use:
+
+```TypeScript
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from '@ocariot/rabbitmq-client-node'
+
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Microservice Name")
 
 const message = {}
 
-ocariot.pub("routkey.message", message)
+ocariot.pub('routkey.message', message)
 ```
