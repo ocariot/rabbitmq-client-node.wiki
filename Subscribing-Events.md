@@ -2,7 +2,7 @@ Similarly to the [Publishing Events](https://github.com/ocariot/rabbitmq-client-
 
 As previously seen, for the OCARIoT project some methods were defined, this time, methods for subscribing events referring to the **Account**, **IoT Tracking**, **Data Sync Agent**, **Food** and **Notification** microservices.
 
-In addition to these methods, a general method was created, making it possible to subscribe to other message events that can be monitored on the bus by future microservices.
+In addition to these methods, a general method that has the signature `sub(routingKey: string, callback: (message: any) => void): Promise<void>` was created, making it possible to subscribe to other message events that can be monitored on the bus by future microservices.
 
 ### Library sub events
 
