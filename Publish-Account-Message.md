@@ -1,28 +1,32 @@
 ### Table of Contents
-- [Publicação do evento ChildUpdateEvent](#método-para-publicar-o-evento-childupdateevent-no-barramento)
-- [Publicação do evento FamilyUpdateEvent](#método-para-publicar-o-evento-familyupdateevent-no-barramento)
-- [Publicação do evento EducatorUpdateEvent](#método-para-publicar-o-evento-educatorupdateevent-no-barramento)
-- [Publicação do evento HealthProfessionalUpdateEvent](#método-para-publicar-o-evento-healthprofessionalupdateevent-no-barramento)
-- [Publicação do evento ApplicationUpdateEvent](#método-para-publicar-o-evento-applicationupdateevent-no-barramento)
-- [Publicação do evento UserDeleteEvent](#método-para-publicar-o-evento-userdeleteevent-no-barramento)
-- [Publicação do evento InstitutionDeleteEvent](#método-para-publicar-o-evento-institutiondeleteevent-no-barramento)
 
-*Parâmetro:*
+- Event publication
 
-- `<resourceName>: any` - Messagem que será encaminhada atráves do barramento;
+  - [ChildUpdateEvent](#método-para-publicar-o-evento-childupdateevent-no-barramento)
+  - [FamilyUpdateEvent](#método-para-publicar-o-evento-familyupdateevent-no-barramento)
+  - [EducatorUpdateEvent](#método-para-publicar-o-evento-educatorupdateevent-no-barramento)
+  - [HealthProfessionalUpdateEvent](#método-para-publicar-o-evento-healthprofessionalupdateevent-no-barramento)
+  - [ApplicationUpdateEvent](#método-para-publicar-o-evento-applicationupdateevent-no-barramento)
+  - [UserDeleteEvent](#método-para-publicar-o-evento-userdeleteevent-no-barramento)
+  - [InstitutionDeleteEvent](#método-para-publicar-o-evento-institutiondeleteevent-no-barramento)
 
-*Retorno:*
+*Parameter:*
 
-- `Promise<void>` - A Promise não retornará nada, caso o subscribe no evento tenha sido realizada com sucesso. Em caso de erro, um exceção será retornada.
+- `<resourceName>: any` - Message that will be forwarded through the bus;
+
+*Return:*
+
+- `Promise<void>` - Promise will not return anything if the event has been successfully published. In case of an error, an exception will be returned.
 
 ---
 
-##### Método para publicar o evento ChildUpdateEvent no barramento.
+##### Method to publish the ChildUpdateEvent event to the bus.
 
 ```TypeScript
 pubUpdateChild(child: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -38,17 +42,17 @@ const message = {
 }
 
 ocariot.pubUpdateChild(message)
-
 ```
 
 ---
 
-##### Método para publicar o evento FamilyUpdateEvent no barramento.
+##### Method to publish the FamilyUpdateEvent event to the bus.
 
 ```TypeScript
 pubUpdateFamily(family: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -72,12 +76,13 @@ ocariot.pubUpdateFamily(message)
 
 ---
 
-##### Método para publicar o evento EducatorUpdateEvent no barramento.
+##### Method to publish the EducatorUpdateEvent event to the bus.
 
 ```TypeScript
 pubUpdateEducator(educator: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -121,16 +126,16 @@ const message = {
 }
 
 ocariot.pubUpdateEducator(message)
-
 ```
 ---
 
-##### Método para publicar o evento HealthProfessionalUpdateEvent no barramento.
+##### Method to publish the HealthProfessionalUpdateEvent event to the bus.
 
 ```TypeScript
 pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
 ```
-Exemplo de utilização
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -178,12 +183,13 @@ ocariot.pubUpdateHealthProfessional(message)
 
 ---
 
-##### Método para publicar o evento ApplicationUpdateEvent no barramento.
+##### Method to publish the ApplicationUpdateEvent event to the bus.
 
 ```TypeScript
 pubUpdateApplication(application: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -205,16 +211,16 @@ const message = {
 }
 
 ocariot.pubUpdateApplication(message)
-
 ```
 ---
 
-##### Método para publicar o evento UserDeleteEvent no barramento.
+##### Method to publish the UserDeleteEvent event to the bus.
 
 ```TypeScript
 pubDeleteUser(user: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -230,12 +236,13 @@ ocariot.pubDeleteUser(message)
 
 ---
 
-##### Método para publicar o evento InstitutionDeleteEvent no barramento.
+##### Method to publish the InstitutionDeleteEvent event to the bus.
 
 ```TypeScript
 pubDeleteInstitution(institution: any): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
 import { RabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -252,5 +259,4 @@ const message = {
 }
 
 ocariot.pubDeleteInstitution(message)
-
 ```
