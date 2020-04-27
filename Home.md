@@ -65,7 +65,7 @@ ocariotRabbitMQ
     })
 ```
 
-If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish).
+If there is a connection, the event will be published immediately, otherwise the library will attempt to establish the connection automatically. The event will be published as soon as the connection is established and, soon after, the promise will be flagged as resolved. For more information, like all methods available in the latest version, [see here >>](https://github.com/ocariot/rabbitmq-client-node/wiki/Publishing-events).
 
 ### Subscribe
 
