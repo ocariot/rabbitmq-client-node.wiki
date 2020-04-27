@@ -2,17 +2,17 @@
 
 - Event publication
 
-  - [PhysicalActivitySaveEvent](#)
-  - [PhysicalActivityUpdateEvent](#)
-  - [PhysicalActivityDeleteEvent](#)
-  - [SleepSaveEvent](#)
-  - [SleepUpdateEvent](#)
-  - [SleepDeleteEvent](#)
-  - [WeightSaveEvent](#)
-  - [WeightDeleteEvent](#)
-  - [EnvironmentSaveEvent](#)
-  - [EnvironmentDeleteEvent](#)
-  - [LogSaveEvent](#)
+  - [PhysicalActivitySaveEvent](#method-to-publish-the-physicalactivitysaveevent-event-to-the-bus)
+  - [PhysicalActivityUpdateEvent](#method-to-publish-the-physicalactivityupdateevent-event-to-the-bus)
+  - [PhysicalActivityDeleteEvent](#method-to-publish-the-physicalactivitydeleteevent-event-to-the-bus)
+  - [SleepSaveEvent](#method-to-publish-the-sleepsaveevent-event-to-the-bus)
+  - [SleepUpdateEvent](#method-to-publish-the-sleepupdateevent-event-to-the-bus)
+  - [SleepDeleteEvent](#method-to-publish-the-sleepdeleteevent-event-to-the-bus)
+  - [WeightSaveEvent](#method-to-publish-the-weightsaveevent-event-to-the-bus)
+  - [WeightDeleteEvent](#method-to-publish-the-weightdeleteevent-event-to-the-bus)
+  - [EnvironmentSaveEvent](#method-to-publish-the-environmentsaveevent-event-to-the-bus)
+  - [EnvironmentDeleteEvent](#method-to-publish-the-environmentdeleteevent-event-to-the-bus)
+  - [LogSaveEvent](#method-to-publish-the-logsaveevent-event-to-the-bus)
 
 *Parameter:*
 
