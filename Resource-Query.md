@@ -1,6 +1,10 @@
+This section will demonstrate how to query resources on the bus.
+
 Through the methods described in this topic, it will be possible to make requests to microservices that provide queries to some resources under your responsibility. The requests made will wait for a response from a provider during the number of milliseconds previously defined in [connection options](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection#IConnectionOption).
 
-And, this library considers the provision of unmapped resources in any of the currently supported microservices, this through the [general method](https://github.com/ocariot/rabbitmq-client-node/wiki/General-Resource-Provider) to provide resources. Therefore, it is also necessary to offer a general method for making requests. In this way, making it possible to make requests for resources currently not available.
+Currently, query methods are defined for some resources of **Account**, **IoT Tracking**, **Food** and **Data Processing** microservices.
+
+In addition to these methods, a general method that has the signature `getResource(name: string, params: any[], callback?: (err, result) => any): void | Promise<any>` was created, making it possible to make requests for resources that are not pre-defined in the library.
 
 ### Library get events
 
