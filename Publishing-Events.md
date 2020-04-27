@@ -44,14 +44,14 @@ The library itself is responsible for assembling the message in the established 
 
 Each OCARIoT microservice is responsible for publishing events relevant to the resources of its own domain. Below are links to pages that describe the `publish` events already defined by the library, separated by microservice:
 
-- [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account)
+- [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account-Message)
 
-- [IoT Tracking](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-IoT-Tracking)
+- [IoT Tracking](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-IoT-Tracking-Message)
 
-- [Data Sync Agent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-DS-Agent)
+- [Data Sync Agent](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Data-Sync-Agent-Message)
     
-- [Food](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Food)
+- [Food](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Food-Message)
 
-- [Notification](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Notification)
+- [Notification](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Notification-Message)
 
-- [General Event](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Event)
+- [General Event](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Message)
