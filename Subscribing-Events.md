@@ -1,6 +1,6 @@
 Similarly to the [Publishing Events](https://github.com/ocariot/rabbitmq-client-node/wiki/Publishing-Events) section, this section will demonstrate how to subscribe to message events published on the bus.
 
-As previously seen, for the OCARIoT project some methods were defined, this time, methods for registering events referring to the **Account**, **IoT Tracking**, **Data Sync Agent**, **Food** and **Notification** microservices.
+As previously seen, for the OCARIoT project some methods were defined, this time, methods for subscribing events referring to the **Account**, **IoT Tracking**, **Data Sync Agent**, **Food** and **Notification** microservices.
 
 In addition to these methods, a general method was created, making it possible to subscribe to other message events that can be monitored on the bus by future microservices.
 
