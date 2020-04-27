@@ -23,7 +23,7 @@
 ##### Method to publish the FitbitLastSyncEvent event to the bus
 
 ```TypeScript
-pubFitbitLastSync(activity: any): Promise<void>
+pubFitbitLastSync(fitbit: any): Promise<void>
 ```
 
 Example of use:
@@ -46,7 +46,7 @@ ocariot.pubFitbitLastSync(message)
 ##### Method to publish the FitbitAuthErrorEvent event to the bus
 
 ```TypeScript
-pubFitbitAuthError(activity: any): Promise<void>
+pubFitbitAuthError(fitbit: any): Promise<void>
 ```
 
 Example of use:
@@ -73,7 +73,7 @@ ocariot.pubFitbitAuthError(message)
 ##### Method to publish the FitbitRevokeEvent event to the bus
 
 ```TypeScript
-pubFitbitRevoke(activity: any): Promise<void>
+pubFitbitRevoke(fitbit: any): Promise<void>
 ```
 
 Example of use:
