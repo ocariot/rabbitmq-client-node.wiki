@@ -1,11 +1,10 @@
-### Logs Emission
+The library has a method called **logger** that is used to enable the logs issued during its use.
 
-This method is used to enable logs issued when using the library. The following section describes the available parameters.
+The available parameters are:
 
-*Parameters:*
-- *level: string* - This parameter must be provided with one of the three levels of logs supported by the library, which are: **'warn'**, **'error'** or **'info'**.
-- *moduleName: string* - Module name. It's optional.
+- _level: string_ - Must be provided as one of the three log levels supported by the library, which are: **'warn'**, **'error'** or **'info'**.
+- _moduleName: string_ - Module name. It's optional.
 
 ```TypeScript
-    logger(level: string): void
+    logger(level: string, moduleName?: string): void
 ```
