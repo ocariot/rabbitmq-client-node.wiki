@@ -6,7 +6,7 @@
    3. [Close Connection](https://github.com/ocariot/rabbitmq-client-node/wiki/Connection#close)
 3. [Publish](https://github.com/ocariot/rabbitmq-client-node/wiki/Publishing-Events)
    1. [Publish Account Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Account-Message)
-   2. [Publish Activity Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-Activity-Message)
+   2. [Publish IoT Tracking Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-IoT-Tracking-Message)
    3. [Publish General Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Publish-General-Message)
 4. [Subscribe](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribing-Events)
    1. [Subscribe Account Message](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Account-Message)
