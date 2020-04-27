@@ -21,7 +21,7 @@
 
 ---
 
-##### Method to publish the ChildSaveEvent event to the bus.
+##### Method to publish the ChildSaveEvent event to the bus
 
 ```TypeScript
 pubSaveChild(child: any): Promise<void>
@@ -48,7 +48,7 @@ ocariot.pubSaveChild(message)
 
 ---
 
-##### Method to publish the ChildUpdateEvent event to the bus.
+##### Method to publish the ChildUpdateEvent event to the bus
 
 ```TypeScript
 pubUpdateChild(child: any): Promise<void>
@@ -75,7 +75,7 @@ ocariot.pubUpdateChild(message)
 
 ---
 
-##### Method to publish the FamilyUpdateEvent event to the bus.
+##### Method to publish the FamilyUpdateEvent event to the bus
 
 ```TypeScript
 pubUpdateFamily(family: any): Promise<void>
@@ -100,7 +100,7 @@ ocariot.pubUpdateFamily(message)
 
 ---
 
-##### Method to publish the EducatorUpdateEvent event to the bus.
+##### Method to publish the EducatorUpdateEvent event to the bus
 
 ```TypeScript
 pubUpdateEducator(educator: any): Promise<void>
@@ -125,7 +125,7 @@ ocariot.pubUpdateEducator(message)
 ```
 ---
 
-##### Method to publish the HealthProfessionalUpdateEvent event to the bus.
+##### Method to publish the HealthProfessionalUpdateEvent event to the bus
 
 ```TypeScript
 pubUpdateHealthProfessional(healthprofessional: any): Promise<void>
@@ -151,7 +151,7 @@ ocariot.pubUpdateHealthProfessional(message)
 
 ---
 
-##### Method to publish the ApplicationUpdateEvent event to the bus.
+##### Method to publish the ApplicationUpdateEvent event to the bus
 
 ```TypeScript
 pubUpdateApplication(application: any): Promise<void>
@@ -175,7 +175,7 @@ ocariot.pubUpdateApplication(message)
 ```
 ---
 
-##### Method to publish the UserDeleteEvent event to the bus.
+##### Method to publish the UserDeleteEvent event to the bus
 
 ```TypeScript
 pubDeleteUser(user: any): Promise<void>
@@ -199,7 +199,7 @@ ocariot.pubDeleteUser(message)
 
 ---
 
-##### Method to publish the InstitutionDeleteEvent event to the bus.
+##### Method to publish the InstitutionDeleteEvent event to the bus
 
 ```TypeScript
 pubDeleteInstitution(institution: any): Promise<void>
