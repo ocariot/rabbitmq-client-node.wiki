@@ -1,28 +1,30 @@
-*Parâmetros:*
+*Parameters:*
 
-- `targetMicroservice: string` - Nome do microserviço do qual os eventos estarão sendo monitados;
-- `routingKey: string` - Defini a regra que será utilizada pelo exchange para realizar o rotemento de messagens;
-- `callback: (message: any) => void` - Função que será executada quando uma mensagem for direcionado pelo exchange para o atual subsribe;
+- `routingKey: string` - Defines the rule that will be used by the exchange to perform message routing;
+- `callback: (message: any) => void` - Function that will be executed when a message is directed by the exchange to the current subscribe;
 
-*Retorno:*
+*Return:*
 
-- `Promise<void>` - A Promise não retornará nada, caso o subscribe no evento tenha sido realizada com sucesso. Em caso de erro, um exceção será retornada.
+- `Promise<void>` - Promise will not return anything if the subscription to the event was successful. In case of an error, an exception will be returned.
 
 ---
-##### Método para publicação no barramento de eventos não mapeados.
-```TypeScript
-   sub(targetMicroservice: string, routingKey: string,
-       callback: (message: any) => void): Promise<void>
-```
-Exemplo de utilização:
-```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+##### Method to subscribe events not mapped on the event bus
+
+```TypeScript
+sub(routingKey: string, callback: (message: any) => void): Promise<void>
+```
+
+Example of use:
+
+```TypeScript
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
+
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Target Microservice Name")
 
 function subCallback(message) {
     console.log(message)
 }
 
-ocariot.sub("Target Microservice Name", "routkey.message", subCallback)
+ocariot.sub("routkey.message", subCallback)
 ```
