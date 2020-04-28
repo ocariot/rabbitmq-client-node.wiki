@@ -10,12 +10,12 @@ Below are links to pages that describe the `subscribe` events already defined by
 
 - [Account](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Account-Message)
 
-- [IoT Tracking](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Activity-Message)
+- [IoT Tracking](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-IoT-Tracking-Message)
 
-- [Data Sync Agent](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-DS-Agent)
+- [Data Sync Agent](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Data-Sync-Agent-Message)
     
-- [Food](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Food)
+- [Food](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Food-Message)
 
-- [Notification](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Notification)
+- [Notification](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-Notification-Message)
 
 - [General Event](https://github.com/ocariot/rabbitmq-client-node/wiki/Subscribe-General-Message)
