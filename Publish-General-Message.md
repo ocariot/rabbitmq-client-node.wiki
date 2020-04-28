@@ -20,7 +20,7 @@ Example of use:
 ```TypeScript
 import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from '@ocariot/rabbitmq-client-node'
 
-const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Microservice Name")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Target Microservice Name")
 
 const message = {}
 
