@@ -1,21 +1,24 @@
 ### Table of Contents
-- [Inscrição no evento PhysicalActivitySaveEvent](#método-para-inscrever-se-no-evento-physicalactivitysaveevent) 
-- [Inscrição no evento PhysicalActivityUpdateEvent](#método-para-inscrever-se-no-evento-PhysicalActivityUpdateEvent) 
-- [Inscrição no evento PhysicalActivityDeleteEvent](#método-para-inscrever-se-no-evento-PhysicalActivityDeleteEvent) 
-- [Inscrição no evento SleepSaveEvent](#método-para-inscrever-se-no-evento-SleepSaveEvent) 
-- [Inscrição no evento SleepUpdateEvent](#método-para-inscrever-se-no-evento-SleepUpdateEvent) 
-- [Inscrição no evento SleepDeleteEvent](#método-para-inscrever-se-no-evento-SleepDeleteEvent) 
-- [Inscrição no evento WeightSaveEvent](#método-para-inscrever-se-no-evento-WeightSaveEvent) 
-- [Inscrição no evento WeightDeleteEvent](#método-para-inscrever-se-no-evento-WeightDeleteEvent) 
-- [Inscrição no evento BodyFatSaveEvent](#método-para-inscrever-se-no-evento-BodyFatSaveEvent) 
-- [Inscrição no evento BodyFatDeleteEvent](#método-para-inscrever-se-no-evento-BodyFatDeleteEvent)
-- [Inscrição no evento EnvironmentSaveEvent](#método-para-inscrever-se-no-evento-EnvironmentSaveEvent) 
-- [Inscrição no evento EnvironmentDeleteEvent](#método-para-inscrever-se-no-evento-EnvironmentDeleteEvent)
 
-*Parâmetro:*
+- Event subscribe
 
-- *callback: (message: any) => void* - Função que será executada quando uma mensagem for direcionado pelo exchange para o atual subsribe;
-- A estrutura da messagem que será retornada no callback estará no seguinte formato:
+  - [PhysicalActivitySaveEvent](#method-to-subscribe-in-physicalactivitysaveevent) 
+  - [PhysicalActivityUpdateEvent](#method-to-subscribe-in-physicalactivityupdateevent) 
+  - [PhysicalActivityDeleteEvent](#method-to-subscribe-in-physicalactivitydeleteevent) 
+  - [SleepSaveEvent](#method-to-subscribe-in-sleepsaveevent) 
+  - [SleepUpdateEvent](#method-to-subscribe-in-sleepupdateevent) 
+  - [SleepDeleteEvent](#method-to-subscribe-in-sleepdeleteevent) 
+  - [WeightSaveEvent](#method-to-subscribe-in-weightsaveevent) 
+  - [WeightDeleteEvent](#method-to-subscribe-in-weightdeleteevent) 
+  - [EnvironmentSaveEvent](#method-to-subscribe-in-environmentsaveevent) 
+  - [EnvironmentDeleteEvent](#method-to-subscribe-in-environmentdeleteevent)
+  - [LogSaveEvent](#method-to-subscribe-in-logsaveevent)
+
+*Parameter:*
+
+- *callback: (message: any) => void* - Function that will be executed when a message is directed by the exchange to the current subscribe;
+- The structure of the message that will be returned in the callback is as follows:
+
 ```
 {
    event_name: string,
@@ -24,39 +27,62 @@
 }
 ```
 
-*Retorno:*
+*Return:*
 
-- *Promise<void>* -  A Promise não retornará nada, caso o subscribe no evento tenha sido realizada com sucesso. Em caso de erro, um exceção será retornada.
+- *Promise<void>* -  Promise will not return anything if the subscription to the event was successful. In case of an error, an exception will be returned.
 
-##### Método para inscrever-se no evento PhysicalActivitySaveEvent.
+##### Method to subscribe in PhysicalActivitySaveEvent.
+
 ```TypeScript
 subSavePhysicalActivity(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
 }
 
 ocariot.subSavePhysicalActivity(subCallback)
+```
+
+> Message received
 
 ```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento PhysicalActivityUpdateEvent.
+
+##### Method to subscribe in PhysicalActivityUpdateEvent.
+
 ```TypeScript
 subUpdatePhysicalActivity(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -64,17 +90,39 @@ function subCallback(message){
 
 ocariot.subUpdatePhysicalActivity(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento PhysicalActivityDeleteEvent.
+
+##### Method to subscribe in PhysicalActivityDeleteEvent.
+
 ```TypeScript
 subDeletePhysicalActivity(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -82,17 +130,39 @@ function subCallback(message){
 
 ocariot.subDeletePhysicalActivity(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento SleepSaveEvent.
+
+##### Method to subscribe in SleepSaveEvent.
+
 ```TypeScript
 subSaveSleep(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -100,17 +170,39 @@ function subCallback(message){
 
 ocariot.subSaveSleep(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento SleepUpdateEvent.
+
+##### Method to subscribe in SleepUpdateEvent.
+
 ```TypeScript
 subUpdateSleep(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -118,17 +210,39 @@ function subCallback(message){
 
 ocariot.subUpdateSleep(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento SleepDeleteEvent.
+
+##### Method to subscribe in SleepDeleteEvent.
+
 ```TypeScript
 subDeleteSleep(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -136,17 +250,39 @@ function subCallback(message){
 
 ocariot.subDeleteSleep(subCallback)
 ```
----  
-##### Método para inscrever-se no evento WeightSaveEvent.
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
+---
+
+##### Method to subscribe in WeightSaveEvent.
+
 ```TypeScript
 subSaveWeight(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -154,17 +290,39 @@ function subCallback(message){
 
 ocariot.subSaveWeight(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento WeightDeleteEvent.
+
+##### Method to subscribe in WeightDeleteEvent.
+
 ```TypeScript
 subDeleteWeight(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -172,53 +330,39 @@ function subCallback(message){
 
 ocariot.subDeleteWeight(subCallback)
 ```
----
-##### Método para inscrever-se no evento BodyFatSaveEvent.
-```TypeScript
-subSaveBodyFat(callback: (message: any) => void): Promise<void>
+
+> Message received
+
 ```
-Exemplo de utilização:
-
-```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
-
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
-
-function subCallback(message){
-    console.log(message)
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
 }
-
-ocariot.subSaveBodyFat(subCallback)
 ```
+
 ---
-##### Método para inscrever-se no evento BodyFatDeleteEvent.
-```TypeScript
-subDeleteBodyFat(callback: (message: any) => void): Promise<void>
-```
-Exemplo de utilização:
 
-```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+##### Method to subscribe in EnvironmentSaveEvent.
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
-
-function subCallback(message){
-    console.log(message)
-}
-
-ocariot.subDeleteBodyFat(subCallback)
-```
----
-##### Método para inscrever-se no evento EnvironmentSaveEvent.
 ```TypeScript
 subSaveEnvironment(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -226,17 +370,39 @@ function subCallback(message){
 
 ocariot.subSaveEnvironment(subCallback)
 ```
+
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
+
 ---
-##### Método para inscrever-se no evento EnvironmentDeleteEvent.
+
+##### Method to subscribe in EnvironmentDeleteEvent.
+
 ```TypeScript
 subDeleteEnvironment(callback: (message: any) => void): Promise<void>
 ```
-Exemplo de utilização:
+
+Example of use:
 
 ```TypeScript
-import { RabbitMQClient } from "@ocariot/rabbitmq-client-node"
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from "@ocariot/rabbitmq-client-node"
 
-const ocariot: RabbitMQClient = new RabbitMQClient("Account")
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient("Account")
 
 function subCallback(message){
     console.log(message)
@@ -245,3 +411,20 @@ function subCallback(message){
 ocariot.subDeleteEnvironment(subCallback)
 ```
 
+> Message received
+
+```
+{
+    event_name: 'ChildSaveEvent',
+    timestamp: '2020-04-28T10:50:50.736Z',
+    child: {
+        id: '5ea8078be629f33fb7a5e6f6',
+        username: 'BR0001',
+        institution_id: '5e99d29708cd525fb46d1ed7',
+        gender: 'male',
+        age: '9.586111111',
+        age_calc_date: '2020-04-10',
+        fitbit_status: 'none'
+    }
+}
+```
