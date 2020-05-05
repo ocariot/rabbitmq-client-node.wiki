@@ -2,9 +2,9 @@
 
 - Event subscribe
 
-  - [FitbitLastSyncEvent](#method-to-subscribe-in-FitbitLastSyncEvent)
-  - [FitbitAuthErrorEvent](#method-to-subscribe-in-FitbitAuthErrorEvent)
-  - [FitbitRevokeEvent](#method-to-subscribe-in-FitbitRevokeEvent)
+  - [FitbitLastSyncEvent](#method-to-subscribe-in-fitbitlastsyncevent)
+  - [FitbitAuthErrorEvent](#method-to-subscribe-in-fitbitautherrorevent)
+  - [FitbitRevokeEvent](#method-to-subscribe-in-fitbitrevokeevent)
   - [PhysicalActivitySyncEvent](#method-to-subscribe-in-physicalactivitysyncevent) 
   - [SleepSyncEvent](#method-to-subscribe-in-sleepsyncevent) 
   - [WeightSyncEvent](#method-to-subscribe-in-weightsyncevent) 
