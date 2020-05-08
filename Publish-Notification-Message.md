@@ -20,7 +20,23 @@
 pubSendNotification(notification: any): Promise<void>
 ```
 
-Example of use 1 (**iot:miss_data** notification):
+Example of use 1 (**monitoring:miss_child_data** notification):
+
+```TypeScript
+import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from '@ocariot/rabbitmq-client-node'
+
+const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient('notification.app')
+
+const message = {
+    'notification_type': 'monitoring:miss_child_data',
+    'id': '5e98658864ec4852bb25c0f6',
+    'days_since': 9
+}
+
+ocariot.pubSendNotification(message)
+```
+
+Example of use 2 (**iot:miss_data** notification):
 
 ```TypeScript
 import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from '@ocariot/rabbitmq-client-node'
@@ -40,21 +56,3 @@ const message = {
 
 ocariot.pubSendNotification(message)
 ```
-
-Example of use 2 (**monitoring:miss_child_data** notification):
-
-```TypeScript
-import { IOcariotRabbitMQClient, OcariotRabbitMQClient } from '@ocariot/rabbitmq-client-node'
-
-const ocariot: IOcariotRabbitMQClient = new OcariotRabbitMQClient('notification.app')
-
-const message = {
-    'notification_type': 'monitoring:miss_child_data',
-    'id': '5e98658864ec4852bb25c0f6',
-    'days_since': 9
-}
-
-ocariot.pubSendNotification(message)
-```
-
----
